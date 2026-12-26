@@ -1,0 +1,51 @@
+[
+  {
+    "id": "rbi_kyc_commercial_banks_2025",
+    "jurisdiction": "IN",
+    "authority": "RBI",
+    "title": "KYC Directions for commercial banks, updated 27 Nov 2026",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/169MD.pdf"
+  },
+  {
+    "id": "fiu_ind_brochure",
+    "jurisdiction": "IN",
+    "authority": "FIU-IND",
+    "title": "Obligations of reporting entities under PMLA",
+    "url": "https://fiuindia.gov.in/pdfs/downloads/Brochures%20on%20FIU.pdf"
+  },
+  {
+    "id": "fiu_ind_str_trends",
+    "jurisdiction": "IN",
+    "authority": "FIU-IND",
+    "title": "STR trend analysis report",
+    "url": "https://fiuindia.gov.in/pdfs/downloads/STR%20Trend%20Analysis%20Report%20Final.pdf"
+  },
+  {
+    "id": "ffiec_appendix_f_red_flags",
+    "jurisdiction": "US",
+    "authority": "FFIEC",
+    "title": "BSA/AML manual, Appendix F red flags",
+    "url": "https://bsaaml.ffiec.gov/docs/manual/10_Appendices/07.pdf"
+  },
+  {
+    "id": "fincen_2025_cmln_mules",
+    "jurisdiction": "US",
+    "authority": "FinCEN",
+    "title": "2025 advisory on Chinese money laundering networks",
+    "url": "https://www.fincen.gov/system/files/2025-08/FinCEN-Advisory-CMLN-508.pdf"
+  },
+  {
+    "id": "fatf_professional_ml_2018",
+    "jurisdiction": "INTL",
+    "authority": "FATF",
+    "title": "Professional Money Laundering",
+    "url": "https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Professional-Money-Laundering.pdf.coredownload.pdf"
+  },
+  {
+    "id": "fatf_india_evaluation_2024",
+    "jurisdiction": "IN",
+    "authority": "FATF",
+    "title": "India mutual evaluation report",
+    "url": "https://www.fatf-gafi.org/content/dam/fatf-gafi/mer/India-MER-2024.pdf.coredownload.inline.pdf"
+  }
+]

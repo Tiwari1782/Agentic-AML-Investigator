@@ -103,7 +103,7 @@ def test_real_files_mcp_tool_and_path_traversal_blocked():
         execute_mcp_tool("list_policy_files", {}, authenticated_role="ADMIN")
     )
     assert server_key == "mcp_files"
-    assert "aml_structuring_and_velocity.md" in listing
+    assert "internal/structuring.md" in listing
     assert wrapped.startswith("<untrusted_tool_output")
 
     # Even with ADMIN session, passing caller_role as a tool argument is rejected
@@ -447,7 +447,7 @@ def test_prefixed_mcp_tool_name_strictly_validated():
         execute_mcp_tool("mcp_files.list_policy_files", {}, authenticated_role="ADMIN")
     )
     assert server_key == "mcp_files"
-    assert "aml_structuring_and_velocity.md" in listing
+    assert "internal/structuring.md" in listing
 
     # Wrong server prefix or unknown tool MUST be rejected
     with pytest.raises(MCPAccessDenied):

@@ -138,6 +138,13 @@ Updated after every phase.
     - Upgraded `useAiData.js` from `Promise.all` to `Promise.allSettled` so any failing request is named explicitly with HTTP status without blanking other tabs.
     - Redesigned Audit tab into modular **Evidence Vault**: `VaultHero.jsx`, `AuditRunChain.jsx`, `AuditBlockCard.jsx`, `AuditChainView.jsx` (vault seal ring animation, green lock/red broken link, compact run folders with step dots/duration/model/result, horizontal chain + duration bars, hash fingerprint index card with raw toggle, search/filters by account/result/tool/Real-or-Demo).
     - Verified: `tests/test_phase4_mcp_and_agent.py` **`15 passed`** (`42.13s`), `npm --prefix client run build` **passed** (`14.67s`).
+- **Phase 5 Part 1 — Branch, Policy Sources & RAG Schema (branch `phase-5/rag-guardrails`, from `0f90f92`):**
+  - Updated `files_server.py` and `test_phase4_mcp_and_agent.py` to use `internal/structuring.md` before deleting the 2 old root policy files (`aml_rings_mules_travel.md`, `aml_structuring_and_velocity.md`).
+  - Kept `backend/data/policies/external/` gitignored; ran `download_sources.py`:
+    - **Downloaded (2/7):** `fiu_ind_brochure.pdf` (465,850 bytes, `df1fd14dee32`), `fiu_ind_str_trends.pdf` (1,734,931 bytes, `0c8b80af1dee`). Page-count & text readability check pending PDF parser install in Part 2.
+    - **Failed (5/7, require manual browser download):** `rbi_kyc_commercial_banks_2025` (non-PDF response), `ffiec_appendix_f_red_flags` (`403`), `fincen_2025_cmln_mules` (`WinError 10054`), `fatf_professional_ml_2018` (`403`), `fatf_india_evaluation_2024` (`403`).
+  - Added `backend/app/models/rag.py` (`PolicyDocument` with `approved` defaulting `false` for uploads, `PolicyChunk` with `TSVECTOR` + `vector(384)`, `RagEvalRun`/`RagEvalResult` separate from agent evals, `RagQueryLog`) and migration `0004_phase5_rag_tables.py` (GIN + HNSW cosine indexes).
+  - Verified: Alembic `upgrade → downgrade → upgrade` on `TEST_DATABASE_URL` passed (exit `0`); `pytest tests/test_phase5_rag_schema.py tests/test_phase4_mcp_and_agent.py -q` **`18 passed`** (`36.11s`).
   - **Evals Scorecard Polish (committed separately):**
     - Added `exact_match_count`, `partial_match_count` (`MEDIUM` for expected `HIGH`), `exact_match_rate`, `fraud_total`, `normal_total` to `eval_metrics.py`.
     - Replaced duplicate gauges in `EvalsView.jsx` with a single plain-English top scorecard, `"Small development set, not proof of real accuracy"` warning, 4 KPIs (`Fraud caught`, `False alarms`, `Exact match`, `Average time`), clickable 4-tier case strip, `What changed`, `Needs attention`, collapsible `More metrics`, `"Run eval"` button, and measured-only bar chart in `EvalTrendChart.jsx`.
