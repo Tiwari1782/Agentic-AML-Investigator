@@ -77,5 +77,38 @@ def ping_policy_index() -> dict[str, Any]:
     return {"status": "OK", "policy_count": count}
 
 
+@files_mcp.tool()
+async def search_policies(
+    query: str,
+    jurisdiction_scope: str = "us",
+    top_k: int = 5,
+    mode: str = "hybrid_rerank",
+) -> dict[str, Any]:
+    """Read-only hybrid RAG search over approved policy documents (strict jurisdiction filter)."""
+    from sqlalchemy import text
+    from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+
+    from app.core.config import get_settings
+    from app.core.database import build_async_engine
+    from app.services.rag_search import search_policies_by_scope
+
+    require_admin_role()
+    s = get_settings()
+    engine = build_async_engine(s.readonly_database_url or s.database_url)
+    sm = async_sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)
+    try:
+        async with sm() as db:
+            await db.execute(text("SET TRANSACTION READ ONLY"))
+            return await search_policies_by_scope(
+                db=db,
+                query=query,
+                jurisdiction_scope=jurisdiction_scope,
+                mode=mode,
+                top_k=top_k,
+            )
+    finally:
+        await engine.dispose()
+
+
 if __name__ == "__main__":
     files_mcp.run()
