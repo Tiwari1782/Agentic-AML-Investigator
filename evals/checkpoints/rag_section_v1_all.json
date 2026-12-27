@@ -1,0 +1,2167 @@
+{
+  "vector": {
+    "eval_run_id": "84443d2d-f32d-403d-93d4-fd94d36d112e",
+    "version": "rag-sec-v1-all",
+    "mode": "vector",
+    "split": "all",
+    "checks_section": true,
+    "question_count": 48,
+    "answerable_count": 42,
+    "unanswerable_count": 6,
+    "doc_hits_at_5": 42,
+    "doc_recall_at_5": 1.0,
+    "hits_at_5": 35,
+    "recall_at_5": 0.8333,
+    "mrr": 0.7389,
+    "page_hits": 32,
+    "page_total": 40,
+    "page_hit_rate": 0.8,
+    "refusals": 6,
+    "refusal_rate": 1.0,
+    "jurisdiction_leaks": 0,
+    "avg_latency_ms": 948,
+    "duration_ms": 45533,
+    "per_document": {
+      "fatf_india_evaluation_2024": {
+        "hits": 5,
+        "total": 5,
+        "recall": 1.0
+      },
+      "fatf_professional_ml_2018": {
+        "hits": 6,
+        "total": 7,
+        "recall": 0.8571
+      },
+      "ffiec_appendix_f_red_flags": {
+        "hits": 5,
+        "total": 6,
+        "recall": 0.8333
+      },
+      "fincen_2025_cmln_mules": {
+        "hits": 5,
+        "total": 6,
+        "recall": 0.8333
+      },
+      "fiu_ind_brochure": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "fiu_ind_str_trends": {
+        "hits": 3,
+        "total": 4,
+        "recall": 0.75
+      },
+      "internal_impossible_travel": {
+        "hits": 0,
+        "total": 1,
+        "recall": 0.0
+      },
+      "internal_investigation_procedure": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_laundering_rings": {
+        "hits": 0,
+        "total": 1,
+        "recall": 0.0
+      },
+      "internal_mule_accounts": {
+        "hits": 1,
+        "total": 2,
+        "recall": 0.5
+      },
+      "internal_rapid_transfers": {
+        "hits": 0,
+        "total": 1,
+        "recall": 0.0
+      },
+      "internal_structuring": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "rbi_kyc_commercial_banks_2025": {
+        "hits": 5,
+        "total": 6,
+        "recall": 0.8333
+      }
+    },
+    "per_scope": {
+      "in": {
+        "hits": 16,
+        "total": 18,
+        "recall": 0.8889
+      },
+      "us": {
+        "hits": 19,
+        "total": 24,
+        "recall": 0.7917
+      }
+    },
+    "failures": [
+      {
+        "id": "RAG-DEV-02",
+        "kind": "single",
+        "scope": "us",
+        "query": "What qualifies as a circular transfer laundering ring loop in internal policy?",
+        "expected_sources": [
+          "internal_laundering_rings"
+        ],
+        "expected_keywords": [
+          "72 hours",
+          "25%"
+        ],
+        "expected_pages": [
+          1
+        ],
+        "got": [
+          {
+            "source_id": "internal_laundering_rings",
+            "section": "Internal Policy: Laundering Rings",
+            "page": 1,
+            "vec": 0.8747806174843343,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 30. See 2024 NMLRA, supra note 3, at pp. 29-30.",
+            "page": 5,
+            "vec": 0.7282650742848679,
+            "fts": 0.0
+          },
+          {
+            "source_id": "internal_rapid_transfers",
+            "section": "Internal Policy: Rapid Transfers",
+            "page": 1,
+            "vec": 0.7212456992259589,
+            "fts": 0.0
+          },
+          {
+            "source_id": "internal_mule_accounts",
+            "section": "Internal Policy: Mule Accounts",
+            "page": 1,
+            "vec": 0.7176560514141315,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 36 \u2502 PROFESSIONAL MONEY LAUNDERING",
+            "page": 38,
+            "vec": 0.7161108910869872,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": true
+      },
+      {
+        "id": "RAG-DEV-03",
+        "kind": "single",
+        "scope": "us",
+        "query": "What checks should be done for an impossible travel trigger?",
+        "expected_sources": [
+          "internal_impossible_travel"
+        ],
+        "expected_keywords": [
+          "timestamps",
+          "locations",
+          "speed"
+        ],
+        "expected_pages": [
+          1
+        ],
+        "got": [
+          {
+            "source_id": "internal_impossible_travel",
+            "section": "Impossible Travel Policy > TRV-1 Definition",
+            "page": 1,
+            "vec": 0.7019585015724353,
+            "fts": 0.0
+          },
+          {
+            "source_id": "internal_impossible_travel",
+            "section": "Internal Policy: Impossible Travel",
+            "page": 1,
+            "vec": 0.699394780072781,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 1030.320(d).",
+            "page": 11,
+            "vec": 0.6191334213376427,
+            "fts": 0.0
+          },
+          {
+            "source_id": "internal_rapid_transfers",
+            "section": "Internal Policy: Rapid Transfers",
+            "page": 1,
+            "vec": 0.6071186895896055,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 1030.320(d).",
+            "page": 11,
+            "vec": 0.6038953965746482,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": true
+      },
+      {
+        "id": "RAG-DEV-04",
+        "kind": "single",
+        "scope": "us",
+        "query": "What are the indicators of a money mule account in internal policy?",
+        "expected_sources": [
+          "internal_mule_accounts"
+        ],
+        "expected_keywords": [
+          "unrelated senders",
+          "24 hours"
+        ],
+        "expected_pages": [
+          1
+        ],
+        "got": [
+          {
+            "source_id": "internal_mule_accounts",
+            "section": "Internal Policy: Mule Accounts",
+            "page": 1,
+            "vec": 0.808846448270123,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 36. See Bags of Cash, supra note 32.",
+            "page": 6,
+            "vec": 0.7454640865325981,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 22 \u2502 PROFESSIONAL MONEY LAUNDERING",
+            "page": 25,
+            "vec": 0.7100224071727761,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 44. Id.",
+            "page": 9,
+            "vec": 0.7062674690006742,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 22 \u2502 PROFESSIONAL MONEY LAUNDERING",
+            "page": 24,
+            "vec": 0.7049682775272478,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": true
+      },
+      {
+        "id": "RAG-DEV-14",
+        "kind": "single",
+        "scope": "in",
+        "query": "What emerging trends in STRs are reported in Chapter 8 of the FIU-IND STR trend analysis report?",
+        "expected_sources": [
+          "fiu_ind_str_trends"
+        ],
+        "expected_keywords": [
+          "emerging trends"
+        ],
+        "expected_pages": [
+          25
+        ],
+        "got": [
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report",
+            "page": 2,
+            "vec": 0.7892724243619009,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > Chapter 3. LEGAL SYSTEM AND OPERATIONAL ISSUES",
+            "page": 63,
+            "vec": 0.7853535987963958,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > CHAPTER 3. LEGAL SYSTEMS AND OPERATIONAL ISSUES | 77",
+            "page": 79,
+            "vec": 0.7850356402844848,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report > 2 Financial year is from 1st April to 31st March",
+            "page": 6,
+            "vec": 0.7745084975858796,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 82 | CHAPTER 3. LEGAL SYSTEMS AND OPERATIONAL ISSUE",
+            "page": 84,
+            "vec": 0.7831284375098471,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-DEV-19",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 1 of the FATF India mutual evaluation report say about ML/TF risks and context?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_keywords": [
+          "ML/TF",
+          "risk"
+        ],
+        "expected_pages": [
+          20,
+          36
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 2011 (2011 and 2022). Based on the OM, the next iteration of the NRA will be concluded in 2025.",
+            "page": 239,
+            "vec": 0.842075260073675,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 42 | CHAPTER 1. ML/TF RISKS AND CONTEXT",
+            "page": 44,
+            "vec": 0.8197003925384151,
+            "fts": 0.0
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "section": "KYC Directions for commercial banks, updated 27 Nov 2026 > 2025 (Updated as on November 27, 2026)",
+            "page": 3,
+            "vec": 0.772885693735969,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > CHAPTER 1. ML/TF RISKS AND CONTEXT | 19",
+            "page": 21,
+            "vec": 0.8170763043352288,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 53 Regulated by RBI but supervised by the National Housing Bank (NHB).",
+            "page": 35,
+            "vec": 0.7982369671839898,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-DEV-20",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 6 on Supervision in the FATF India evaluation say about understanding ML/TF risks?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_keywords": [
+          "supervision",
+          "ML/TF"
+        ],
+        "expected_pages": [
+          180,
+          184
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > CHAPTER 6. SUPERVISION | 179",
+            "page": 181,
+            "vec": 0.8127706015394333,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 2019 and 2022 and strongly contributed to the NRA process. The SRA exercises involved the",
+            "page": 179,
+            "vec": 0.8017500163691866,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 110 Income Tax Act, s.269ST.",
+            "page": 170,
+            "vec": 0.8008753065208281,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 2011 (2011 and 2022). Based on the OM, the next iteration of the NRA will be concluded in 2025.",
+            "page": 239,
+            "vec": 0.7977830399433067,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > CHAPTER 1. ML/TF RISKS AND CONTEXT | 19",
+            "page": 21,
+            "vec": 0.7967295278319446,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-01",
+        "kind": "single",
+        "scope": "us",
+        "query": "What indicators show rapid transfer velocity anomalies compared with an account's past?",
+        "expected_sources": [
+          "internal_rapid_transfers"
+        ],
+        "expected_keywords": [
+          "burst",
+          "normal daily"
+        ],
+        "expected_pages": [
+          1
+        ],
+        "got": [
+          {
+            "source_id": "internal_rapid_transfers",
+            "section": "Rapid Transfer (Velocity) Policy > VEL-1 Definition",
+            "page": 1,
+            "vec": 0.7919633264520456,
+            "fts": 0.0
+          },
+          {
+            "source_id": "internal_impossible_travel",
+            "section": "Impossible Travel Policy > TRV-1 Definition",
+            "page": 1,
+            "vec": 0.7447019206767105,
+            "fts": 0.0
+          },
+          {
+            "source_id": "internal_impossible_travel",
+            "section": "Impossible Travel Policy > TRV-2 Checks",
+            "page": 1,
+            "vec": 0.7330180765328301,
+            "fts": 0.0
+          },
+          {
+            "source_id": "ffiec_appendix_f_red_flags",
+            "section": "BSA/AML manual, Appendix F red flags > 302 Refer to SAR Advisory Key Terms.",
+            "page": 10,
+            "vec": 0.7166429758072714,
+            "fts": 0.0
+          },
+          {
+            "source_id": "internal_rapid_transfers",
+            "section": "Internal Policy: Rapid Transfers",
+            "page": 1,
+            "vec": 0.7111801332939369,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": true
+      },
+      {
+        "id": "RAG-HO-04",
+        "kind": "single",
+        "scope": "us",
+        "query": "What does the FinCEN 2025 CMLN advisory say about drug proceeds and healthcare or human trafficking?",
+        "expected_sources": [
+          "fincen_2025_cmln_mules"
+        ],
+        "expected_keywords": [
+          "human trafficking",
+          "healthcare"
+        ],
+        "expected_pages": [
+          4
+        ],
+        "got": [
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks",
+            "page": 1,
+            "vec": 0.7944232576398472,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks",
+            "page": 2,
+            "vec": 0.7743629755110396,
+            "fts": 0.0
+          },
+          {
+            "source_id": "ffiec_appendix_f_red_flags",
+            "section": "BSA/AML manual, Appendix F red flags > 302 Refer to SAR Advisory Key Terms.",
+            "page": 1,
+            "vec": 0.6932522058487727,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks",
+            "page": 2,
+            "vec": 0.7614417557244887,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 1030.320(d).",
+            "page": 11,
+            "vec": 0.7486962896069036,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-13",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Table 10 in the FIU-IND STR trend report show about mutual fund STRs?",
+        "expected_sources": [
+          "fiu_ind_str_trends"
+        ],
+        "expected_keywords": [
+          "mutual fund",
+          "Table 10"
+        ],
+        "expected_pages": [
+          18
+        ],
+        "got": [
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report > 9 FIU -IND\u2019s brochure on \u2018How to Detect and Report Suspicious Transactions\u2019",
+            "page": 24,
+            "vec": 0.8149796989523841,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report",
+            "page": 2,
+            "vec": 0.8148729624814597,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report > 2006-07 to 54.9 in 2009-10.",
+            "page": 19,
+            "vec": 0.8110314607620297,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report > 2009-10.",
+            "page": 11,
+            "vec": 0.7996632098549398,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report > 2006-07 to 54.9 in 2009-10.",
+            "page": 28,
+            "vec": 0.7974864131245138,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-17",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Simplified KYC require for Senior Management list and proof of identity in the RBI Directions table?",
+        "expected_sources": [
+          "rbi_kyc_commercial_banks_2025"
+        ],
+        "expected_keywords": [
+          "Senior",
+          "Simplified KYC"
+        ],
+        "expected_pages": [
+          51
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 148 Aadhaar is a 12-digit individual identification number issued by the Unique Identification",
+            "page": 268,
+            "vec": 0.7827865351907681,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 149 A \u201csmall account\u201d is a savings account in a banking company where (i) the aggregate of all",
+            "page": 269,
+            "vec": 0.7686724889700083,
+            "fts": 0.0
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "section": "KYC Directions for commercial banks, updated 27 Nov 2026 > 7. The specific responsibilities and actions stipulated for the Board or its relevant",
+            "page": 17,
+            "vec": 0.7600344729464834,
+            "fts": 0.0
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "section": "KYC Directions for commercial banks, updated 27 Nov 2026 > 45. Accounts of Politically Exposed Persons (PEPs)",
+            "page": 47,
+            "vec": 0.7578278491292035,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > CHAPTER 7. LEGAL PERSONS AND ARRANGEMENTS | 203",
+            "page": 205,
+            "vec": 0.7685615696238474,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-18",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 3 of the FATF India evaluation discuss about legal systems and operational issues?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_keywords": [
+          "legal systems",
+          "operational"
+        ],
+        "expected_pages": [
+          90
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 64 | CHAPTER 3. LEGAL SYSTEMS AND OPERATIONAL ISSUE",
+            "page": 66,
+            "vec": 0.7516501709672011,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 5 250.10",
+            "page": 113,
+            "vec": 0.7267538361118361,
+            "fts": 0.0
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "section": "KYC Directions for commercial banks, updated 27 Nov 2026 > 2025 (Updated as on November 27, 2026)",
+            "page": 3,
+            "vec": 0.7226743237223222,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 1 FATF Methodology 2013, footnote to Immediate Outcome 7.",
+            "page": 12,
+            "vec": 0.7040401630331308,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 2013 Methodology. The evaluation was based on information provided by the country, and",
+            "page": 15,
+            "vec": 0.7227851238056158,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-20",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does the late Technical Compliance Annex of the FATF India evaluation report discuss near page 312 to 330?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_keywords": [
+          "technical compliance"
+        ],
+        "expected_pages": [
+          312,
+          330
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 2011 (2011 and 2022). Based on the OM, the next iteration of the NRA will be concluded in 2025.",
+            "page": 239,
+            "vec": 0.8079210989545883,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > India Cover-1",
+            "page": 368,
+            "vec": 0.7712293590581146,
+            "fts": 0.0
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "section": "KYC Directions for commercial banks, updated 27 Nov 2026 > 2025 (Updated as on November 27, 2026)",
+            "page": 3,
+            "vec": 0.7251011669877798,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 292 | TECHNICAL COMPLIANCE ANNEX",
+            "page": 294,
+            "vec": 0.7693285941320738,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 184 See section 1.4.5 in Chapter 1.",
+            "page": 309,
+            "vec": 0.758780027163061,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": true,
+        "hit_page": false
+      }
+    ]
+  },
+  "hybrid": {
+    "eval_run_id": "2401e163-69af-478e-a3aa-d156818b4876",
+    "version": "rag-sec-v1-all",
+    "mode": "hybrid",
+    "split": "all",
+    "checks_section": true,
+    "question_count": 48,
+    "answerable_count": 42,
+    "unanswerable_count": 6,
+    "doc_hits_at_5": 42,
+    "doc_recall_at_5": 1.0,
+    "hits_at_5": 35,
+    "recall_at_5": 0.8333,
+    "mrr": 0.744,
+    "page_hits": 32,
+    "page_total": 40,
+    "page_hit_rate": 0.8,
+    "refusals": 6,
+    "refusal_rate": 1.0,
+    "jurisdiction_leaks": 0,
+    "avg_latency_ms": 1071,
+    "duration_ms": 51412,
+    "per_document": {
+      "fatf_india_evaluation_2024": {
+        "hits": 5,
+        "total": 5,
+        "recall": 1.0
+      },
+      "fatf_professional_ml_2018": {
+        "hits": 7,
+        "total": 7,
+        "recall": 1.0
+      },
+      "ffiec_appendix_f_red_flags": {
+        "hits": 5,
+        "total": 6,
+        "recall": 0.8333
+      },
+      "fincen_2025_cmln_mules": {
+        "hits": 4,
+        "total": 6,
+        "recall": 0.6667
+      },
+      "fiu_ind_brochure": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "fiu_ind_str_trends": {
+        "hits": 3,
+        "total": 4,
+        "recall": 0.75
+      },
+      "internal_impossible_travel": {
+        "hits": 0,
+        "total": 1,
+        "recall": 0.0
+      },
+      "internal_investigation_procedure": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_laundering_rings": {
+        "hits": 0,
+        "total": 1,
+        "recall": 0.0
+      },
+      "internal_mule_accounts": {
+        "hits": 0,
+        "total": 2,
+        "recall": 0.0
+      },
+      "internal_rapid_transfers": {
+        "hits": 0,
+        "total": 1,
+        "recall": 0.0
+      },
+      "internal_structuring": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "rbi_kyc_commercial_banks_2025": {
+        "hits": 6,
+        "total": 6,
+        "recall": 1.0
+      }
+    },
+    "per_scope": {
+      "in": {
+        "hits": 17,
+        "total": 18,
+        "recall": 0.9444
+      },
+      "us": {
+        "hits": 18,
+        "total": 24,
+        "recall": 0.75
+      }
+    },
+    "failures": [
+      {
+        "id": "RAG-DEV-02",
+        "kind": "single",
+        "scope": "us",
+        "query": "What qualifies as a circular transfer laundering ring loop in internal policy?",
+        "expected_sources": [
+          "internal_laundering_rings"
+        ],
+        "expected_keywords": [
+          "72 hours",
+          "25%"
+        ],
+        "expected_pages": [
+          1
+        ],
+        "got": [
+          {
+            "source_id": "internal_laundering_rings",
+            "section": "Internal Policy: Laundering Rings",
+            "page": 1,
+            "vec": 0.8748,
+            "fts": 0.7
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 30. See 2024 NMLRA, supra note 3, at pp. 29-30.",
+            "page": 5,
+            "vec": 0.7283,
+            "fts": 0.6
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 30. See 2024 NMLRA, supra note 3, at pp. 29-30.",
+            "page": 5,
+            "vec": 0.7068,
+            "fts": 0.7
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 3 FATF, 2006.",
+            "page": 33,
+            "vec": 0.0,
+            "fts": 0.9
+          },
+          {
+            "source_id": "internal_rapid_transfers",
+            "section": "Internal Policy: Rapid Transfers",
+            "page": 1,
+            "vec": 0.7212,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": true
+      },
+      {
+        "id": "RAG-DEV-03",
+        "kind": "single",
+        "scope": "us",
+        "query": "What checks should be done for an impossible travel trigger?",
+        "expected_sources": [
+          "internal_impossible_travel"
+        ],
+        "expected_keywords": [
+          "timestamps",
+          "locations",
+          "speed"
+        ],
+        "expected_pages": [
+          1
+        ],
+        "got": [
+          {
+            "source_id": "internal_impossible_travel",
+            "section": "Impossible Travel Policy > TRV-1 Definition",
+            "page": 1,
+            "vec": 0.702,
+            "fts": 0.3
+          },
+          {
+            "source_id": "internal_impossible_travel",
+            "section": "Internal Policy: Impossible Travel",
+            "page": 1,
+            "vec": 0.6994,
+            "fts": 0.2
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 1030.320(d).",
+            "page": 11,
+            "vec": 0.6039,
+            "fts": 0.1
+          },
+          {
+            "source_id": "ffiec_appendix_f_red_flags",
+            "section": "BSA/AML manual, Appendix F red flags > 302 Refer to SAR Advisory Key Terms.",
+            "page": 3,
+            "vec": 0.0,
+            "fts": 0.4
+          },
+          {
+            "source_id": "ffiec_appendix_f_red_flags",
+            "section": "BSA/AML manual, Appendix F red flags > 302 Refer to SAR Advisory Key Terms.",
+            "page": 7,
+            "vec": 0.0,
+            "fts": 0.3
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": true
+      },
+      {
+        "id": "RAG-DEV-04",
+        "kind": "single",
+        "scope": "us",
+        "query": "What are the indicators of a money mule account in internal policy?",
+        "expected_sources": [
+          "internal_mule_accounts"
+        ],
+        "expected_keywords": [
+          "unrelated senders",
+          "24 hours"
+        ],
+        "expected_pages": [
+          1
+        ],
+        "got": [
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 36. See Bags of Cash, supra note 32.",
+            "page": 6,
+            "vec": 0.7455,
+            "fts": 1.6
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 22 \u2502 PROFESSIONAL MONEY LAUNDERING",
+            "page": 24,
+            "vec": 0.705,
+            "fts": 1.7
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 30. See 2024 NMLRA, supra note 3, at pp. 29-30.",
+            "page": 5,
+            "vec": 0.7063,
+            "fts": 1.3
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 22 \u2502 PROFESSIONAL MONEY LAUNDERING",
+            "page": 25,
+            "vec": 0.71,
+            "fts": 1.1
+          },
+          {
+            "source_id": "internal_mule_accounts",
+            "section": "Internal Policy: Mule Accounts",
+            "page": 1,
+            "vec": 0.8088,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": true
+      },
+      {
+        "id": "RAG-DEV-07",
+        "kind": "single",
+        "scope": "us",
+        "query": "What does FinCEN mention about FBAR, CMIR, and Registration of Money Services Businesses?",
+        "expected_sources": [
+          "fincen_2025_cmln_mules"
+        ],
+        "expected_keywords": [
+          "FBAR",
+          "CMIR"
+        ],
+        "expected_pages": [
+          13
+        ],
+        "got": [
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 69. Executive Office of the President, \u201cExecutive Order 13224\u201d (Sept. 23, 2001).",
+            "page": 14,
+            "vec": 0.7137,
+            "fts": 0.9
+          },
+          {
+            "source_id": "ffiec_appendix_f_red_flags",
+            "section": "BSA/AML manual, Appendix F red flags > 302 Refer to SAR Advisory Key Terms.",
+            "page": 1,
+            "vec": 0.7242,
+            "fts": 0.8
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks",
+            "page": 2,
+            "vec": 0.7102,
+            "fts": 0.8
+          },
+          {
+            "source_id": "ffiec_appendix_f_red_flags",
+            "section": "BSA/AML manual, Appendix F red flags > 302 Refer to SAR Advisory Key Terms.",
+            "page": 3,
+            "vec": 0.0,
+            "fts": 1.3
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 6 \u2502 PROFESSIONAL MONEY LAUNDERING",
+            "page": 8,
+            "vec": 0.0,
+            "fts": 1.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-DEV-14",
+        "kind": "single",
+        "scope": "in",
+        "query": "What emerging trends in STRs are reported in Chapter 8 of the FIU-IND STR trend analysis report?",
+        "expected_sources": [
+          "fiu_ind_str_trends"
+        ],
+        "expected_keywords": [
+          "emerging trends"
+        ],
+        "expected_pages": [
+          25
+        ],
+        "got": [
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report > 2 Financial year is from 1st April to 31st March",
+            "page": 6,
+            "vec": 0.7621,
+            "fts": 3.2
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 2019-20 to 20-21 predominantly due to the disruption caused by the COVID-19 pandemic). Factors",
+            "page": 73,
+            "vec": 0.7727,
+            "fts": 1.8
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > CHAPTER 3. LEGAL SYSTEMS AND OPERATIONAL ISSUES | 77",
+            "page": 79,
+            "vec": 0.785,
+            "fts": 1.7
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report > 2006-07 to 54.9 in 2009-10.",
+            "page": 19,
+            "vec": 0.7534,
+            "fts": 1.7
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "section": "KYC Directions for commercial banks, updated 27 Nov 2026 > 55. To identify and report suspicious transactions effectively, the bank shall implement",
+            "page": 55,
+            "vec": 0.0,
+            "fts": 1.8
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-DEV-19",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 1 of the FATF India mutual evaluation report say about ML/TF risks and context?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_keywords": [
+          "ML/TF",
+          "risk"
+        ],
+        "expected_pages": [
+          20,
+          36
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 2011 (2011 and 2022). Based on the OM, the next iteration of the NRA will be concluded in 2025.",
+            "page": 239,
+            "vec": 0.8421,
+            "fts": 1.7
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 60 | CHAPTER 2. NATIONAL AML/CFT POLICIES AND CO-ORDINATION",
+            "page": 62,
+            "vec": 0.7946,
+            "fts": 1.3
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > REFERENCES",
+            "page": 51,
+            "vec": 0.0,
+            "fts": 1.8
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report > 2 Financial year is from 1st April to 31st March",
+            "page": 6,
+            "vec": 0.0,
+            "fts": 1.5
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "section": "KYC Directions for commercial banks, updated 27 Nov 2026 > 2025 (Updated as on November 27, 2026)",
+            "page": 3,
+            "vec": 0.7729,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-DEV-20",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 6 on Supervision in the FATF India evaluation say about understanding ML/TF risks?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_keywords": [
+          "supervision",
+          "ML/TF"
+        ],
+        "expected_pages": [
+          180,
+          184
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 2019 and 2022 and strongly contributed to the NRA process. The SRA exercises involved the",
+            "page": 179,
+            "vec": 0.8018,
+            "fts": 1.5
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 4 | EXECUTIVE SUMMARY",
+            "page": 7,
+            "vec": 0.7917,
+            "fts": 1.6
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > REFERENCES",
+            "page": 51,
+            "vec": 0.0,
+            "fts": 1.8
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > CHAPTER 6. SUPERVISION | 179",
+            "page": 181,
+            "vec": 0.8128,
+            "fts": 1.4
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 60 | CHAPTER 2. NATIONAL AML/CFT POLICIES AND CO-ORDINATION",
+            "page": 62,
+            "vec": 0.788,
+            "fts": 1.5
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-01",
+        "kind": "single",
+        "scope": "us",
+        "query": "What indicators show rapid transfer velocity anomalies compared with an account's past?",
+        "expected_sources": [
+          "internal_rapid_transfers"
+        ],
+        "expected_keywords": [
+          "burst",
+          "normal daily"
+        ],
+        "expected_pages": [
+          1
+        ],
+        "got": [
+          {
+            "source_id": "ffiec_appendix_f_red_flags",
+            "section": "BSA/AML manual, Appendix F red flags > 302 Refer to SAR Advisory Key Terms.",
+            "page": 3,
+            "vec": 0.7007,
+            "fts": 0.7
+          },
+          {
+            "source_id": "internal_rapid_transfers",
+            "section": "Rapid Transfer (Velocity) Policy > VEL-1 Definition",
+            "page": 1,
+            "vec": 0.792,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 40 \u2502 PROFESSIONAL MONEY LAUNDERING",
+            "page": 43,
+            "vec": 0.0,
+            "fts": 1.0
+          },
+          {
+            "source_id": "internal_impossible_travel",
+            "section": "Impossible Travel Policy > TRV-1 Definition",
+            "page": 1,
+            "vec": 0.7447,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 4 UK National Risk Assessment of Money Laundering and Terrorist Financing, October 2015",
+            "page": 39,
+            "vec": 0.0,
+            "fts": 1.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": true
+      },
+      {
+        "id": "RAG-HO-04",
+        "kind": "single",
+        "scope": "us",
+        "query": "What does the FinCEN 2025 CMLN advisory say about drug proceeds and healthcare or human trafficking?",
+        "expected_sources": [
+          "fincen_2025_cmln_mules"
+        ],
+        "expected_keywords": [
+          "human trafficking",
+          "healthcare"
+        ],
+        "expected_pages": [
+          4
+        ],
+        "got": [
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks",
+            "page": 2,
+            "vec": 0.7744,
+            "fts": 1.1
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks",
+            "page": 1,
+            "vec": 0.7944,
+            "fts": 0.9
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 3 FATF, 2006.",
+            "page": 32,
+            "vec": 0.0,
+            "fts": 0.9
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 3 FATF, 2006.",
+            "page": 32,
+            "vec": 0.0,
+            "fts": 0.8
+          },
+          {
+            "source_id": "ffiec_appendix_f_red_flags",
+            "section": "BSA/AML manual, Appendix F red flags > 302 Refer to SAR Advisory Key Terms.",
+            "page": 1,
+            "vec": 0.6933,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-13",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Table 10 in the FIU-IND STR trend report show about mutual fund STRs?",
+        "expected_sources": [
+          "fiu_ind_str_trends"
+        ],
+        "expected_keywords": [
+          "mutual fund",
+          "Table 10"
+        ],
+        "expected_pages": [
+          18
+        ],
+        "got": [
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report > 9 FIU -IND\u2019s brochure on \u2018How to Detect and Report Suspicious Transactions\u2019",
+            "page": 24,
+            "vec": 0.815,
+            "fts": 2.2
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report > 2006-07 to 54.9 in 2009-10.",
+            "page": 28,
+            "vec": 0.7975,
+            "fts": 3.1
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 324 | TECHNICAL COMPLIANCE ANNEX",
+            "page": 327,
+            "vec": 0.0,
+            "fts": 1.9
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > CHAPTER 3. LEGAL SYSTEMS AND OPERATIONAL ISSUES | 77",
+            "page": 79,
+            "vec": 0.0,
+            "fts": 1.8
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "section": "KYC Directions for commercial banks, updated 27 Nov 2026 > 55. To identify and report suspicious transactions effectively, the bank shall implement",
+            "page": 55,
+            "vec": 0.0,
+            "fts": 1.8
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-18",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 3 of the FATF India evaluation discuss about legal systems and operational issues?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_keywords": [
+          "legal systems",
+          "operational"
+        ],
+        "expected_pages": [
+          90
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 64 | CHAPTER 3. LEGAL SYSTEMS AND OPERATIONAL ISSUE",
+            "page": 66,
+            "vec": 0.7517,
+            "fts": 1.5
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 2013 Methodology. The evaluation was based on information provided by the country, and",
+            "page": 15,
+            "vec": 0.7228,
+            "fts": 1.3
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > REFERENCES",
+            "page": 51,
+            "vec": 0.0,
+            "fts": 1.9
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "section": "KYC Directions for commercial banks, updated 27 Nov 2026 > 2025 (Updated as on November 27, 2026)",
+            "page": 3,
+            "vec": 0.7227,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 1 FATF Methodology 2013, footnote to Immediate Outcome 7.",
+            "page": 12,
+            "vec": 0.704,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-20",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does the late Technical Compliance Annex of the FATF India evaluation report discuss near page 312 to 330?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_keywords": [
+          "technical compliance"
+        ],
+        "expected_pages": [
+          312,
+          330
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 2011 (2011 and 2022). Based on the OM, the next iteration of the NRA will be concluded in 2025.",
+            "page": 239,
+            "vec": 0.8079,
+            "fts": 1.9
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 292 | TECHNICAL COMPLIANCE ANNEX",
+            "page": 294,
+            "vec": 0.7693,
+            "fts": 1.3
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > REFERENCES",
+            "page": 51,
+            "vec": 0.0,
+            "fts": 1.8
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "section": "KYC Directions for commercial banks, updated 27 Nov 2026 > 2025 (Updated as on November 27, 2026)",
+            "page": 3,
+            "vec": 0.7251,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 2013 Methodology. The evaluation was based on information provided by the country, and",
+            "page": 15,
+            "vec": 0.7573,
+            "fts": 1.3
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": true,
+        "hit_page": false
+      }
+    ]
+  },
+  "hybrid_rerank": {
+    "eval_run_id": "9e2753b1-edf3-41ca-90ca-ece47b1530de",
+    "version": "rag-sec-v1-all",
+    "mode": "hybrid_rerank",
+    "split": "all",
+    "checks_section": true,
+    "question_count": 48,
+    "answerable_count": 42,
+    "unanswerable_count": 6,
+    "doc_hits_at_5": 42,
+    "doc_recall_at_5": 1.0,
+    "hits_at_5": 36,
+    "recall_at_5": 0.8571,
+    "mrr": 0.8075,
+    "page_hits": 35,
+    "page_total": 40,
+    "page_hit_rate": 0.875,
+    "refusals": 6,
+    "refusal_rate": 1.0,
+    "jurisdiction_leaks": 0,
+    "avg_latency_ms": 5139,
+    "duration_ms": 246680,
+    "per_document": {
+      "fatf_india_evaluation_2024": {
+        "hits": 5,
+        "total": 5,
+        "recall": 1.0
+      },
+      "fatf_professional_ml_2018": {
+        "hits": 7,
+        "total": 7,
+        "recall": 1.0
+      },
+      "ffiec_appendix_f_red_flags": {
+        "hits": 5,
+        "total": 6,
+        "recall": 0.8333
+      },
+      "fincen_2025_cmln_mules": {
+        "hits": 5,
+        "total": 6,
+        "recall": 0.8333
+      },
+      "fiu_ind_brochure": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "fiu_ind_str_trends": {
+        "hits": 3,
+        "total": 4,
+        "recall": 0.75
+      },
+      "internal_impossible_travel": {
+        "hits": 0,
+        "total": 1,
+        "recall": 0.0
+      },
+      "internal_investigation_procedure": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_laundering_rings": {
+        "hits": 0,
+        "total": 1,
+        "recall": 0.0
+      },
+      "internal_mule_accounts": {
+        "hits": 0,
+        "total": 2,
+        "recall": 0.0
+      },
+      "internal_rapid_transfers": {
+        "hits": 0,
+        "total": 1,
+        "recall": 0.0
+      },
+      "internal_structuring": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "rbi_kyc_commercial_banks_2025": {
+        "hits": 6,
+        "total": 6,
+        "recall": 1.0
+      }
+    },
+    "per_scope": {
+      "in": {
+        "hits": 17,
+        "total": 18,
+        "recall": 0.9444
+      },
+      "us": {
+        "hits": 19,
+        "total": 24,
+        "recall": 0.7917
+      }
+    },
+    "failures": [
+      {
+        "id": "RAG-DEV-02",
+        "kind": "single",
+        "scope": "us",
+        "query": "What qualifies as a circular transfer laundering ring loop in internal policy?",
+        "expected_sources": [
+          "internal_laundering_rings"
+        ],
+        "expected_keywords": [
+          "72 hours",
+          "25%"
+        ],
+        "expected_pages": [
+          1
+        ],
+        "got": [
+          {
+            "source_id": "internal_laundering_rings",
+            "section": "Internal Policy: Laundering Rings",
+            "page": 1,
+            "vec": 0.8748,
+            "fts": 0.7
+          },
+          {
+            "source_id": "internal_rapid_transfers",
+            "section": "Internal Policy: Rapid Transfers",
+            "page": 1,
+            "vec": 0.7212,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 30. See 2024 NMLRA, supra note 3, at pp. 29-30.",
+            "page": 5,
+            "vec": 0.7068,
+            "fts": 0.7
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 30. See 2024 NMLRA, supra note 3, at pp. 29-30.",
+            "page": 5,
+            "vec": 0.7283,
+            "fts": 0.6
+          },
+          {
+            "source_id": "ffiec_appendix_f_red_flags",
+            "section": "BSA/AML manual, Appendix F red flags > 302 Refer to SAR Advisory Key Terms.",
+            "page": 2,
+            "vec": 0.7131,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": true
+      },
+      {
+        "id": "RAG-DEV-03",
+        "kind": "single",
+        "scope": "us",
+        "query": "What checks should be done for an impossible travel trigger?",
+        "expected_sources": [
+          "internal_impossible_travel"
+        ],
+        "expected_keywords": [
+          "timestamps",
+          "locations",
+          "speed"
+        ],
+        "expected_pages": [
+          1
+        ],
+        "got": [
+          {
+            "source_id": "internal_impossible_travel",
+            "section": "Impossible Travel Policy > TRV-1 Definition",
+            "page": 1,
+            "vec": 0.702,
+            "fts": 0.3
+          },
+          {
+            "source_id": "internal_impossible_travel",
+            "section": "Internal Policy: Impossible Travel",
+            "page": 1,
+            "vec": 0.6994,
+            "fts": 0.2
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 44. Id.",
+            "page": 9,
+            "vec": 0.0,
+            "fts": 0.3
+          },
+          {
+            "source_id": "ffiec_appendix_f_red_flags",
+            "section": "BSA/AML manual, Appendix F red flags > 302 Refer to SAR Advisory Key Terms.",
+            "page": 7,
+            "vec": 0.0,
+            "fts": 0.3
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 44. Id.",
+            "page": 9,
+            "vec": 0.0,
+            "fts": 0.3
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": true
+      },
+      {
+        "id": "RAG-DEV-04",
+        "kind": "single",
+        "scope": "us",
+        "query": "What are the indicators of a money mule account in internal policy?",
+        "expected_sources": [
+          "internal_mule_accounts"
+        ],
+        "expected_keywords": [
+          "unrelated senders",
+          "24 hours"
+        ],
+        "expected_pages": [
+          1
+        ],
+        "got": [
+          {
+            "source_id": "internal_mule_accounts",
+            "section": "Internal Policy: Mule Accounts",
+            "page": 1,
+            "vec": 0.8088,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 36. See Bags of Cash, supra note 32.",
+            "page": 6,
+            "vec": 0.7455,
+            "fts": 1.6
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 44. Id.",
+            "page": 9,
+            "vec": 0.7063,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 22 \u2502 PROFESSIONAL MONEY LAUNDERING",
+            "page": 25,
+            "vec": 0.701,
+            "fts": 1.2
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 22 \u2502 PROFESSIONAL MONEY LAUNDERING",
+            "page": 25,
+            "vec": 0.6963,
+            "fts": 1.4
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": true
+      },
+      {
+        "id": "RAG-DEV-14",
+        "kind": "single",
+        "scope": "in",
+        "query": "What emerging trends in STRs are reported in Chapter 8 of the FIU-IND STR trend analysis report?",
+        "expected_sources": [
+          "fiu_ind_str_trends"
+        ],
+        "expected_keywords": [
+          "emerging trends"
+        ],
+        "expected_pages": [
+          25
+        ],
+        "got": [
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report > 2 Financial year is from 1st April to 31st March",
+            "page": 6,
+            "vec": 0.7621,
+            "fts": 3.2
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report > 2 Financial year is from 1st April to 31st March",
+            "page": 6,
+            "vec": 0.7745,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > CHAPTER 3. LEGAL SYSTEMS AND OPERATIONAL ISSUES | 77",
+            "page": 79,
+            "vec": 0.785,
+            "fts": 1.7
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 2019-20 to 20-21 predominantly due to the disruption caused by the COVID-19 pandemic). Factors",
+            "page": 73,
+            "vec": 0.7727,
+            "fts": 1.8
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "section": "KYC Directions for commercial banks, updated 27 Nov 2026 > 55. To identify and report suspicious transactions effectively, the bank shall implement",
+            "page": 55,
+            "vec": 0.0,
+            "fts": 1.8
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-DEV-19",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 1 of the FATF India mutual evaluation report say about ML/TF risks and context?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_keywords": [
+          "ML/TF",
+          "risk"
+        ],
+        "expected_pages": [
+          20,
+          36
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > CHAPTER 1. ML/TF RISKS AND CONTEXT | 19",
+            "page": 21,
+            "vec": 0.8171,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 42 | CHAPTER 1. ML/TF RISKS AND CONTEXT",
+            "page": 44,
+            "vec": 0.8197,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > REFERENCES",
+            "page": 51,
+            "vec": 0.0,
+            "fts": 1.8
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "section": "STR trend analysis report > 2 Financial year is from 1st April to 31st March",
+            "page": 6,
+            "vec": 0.0,
+            "fts": 1.5
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 8 Published on the Department of Revenue website.",
+            "page": 19,
+            "vec": 0.7709,
+            "fts": 1.2
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-01",
+        "kind": "single",
+        "scope": "us",
+        "query": "What indicators show rapid transfer velocity anomalies compared with an account's past?",
+        "expected_sources": [
+          "internal_rapid_transfers"
+        ],
+        "expected_keywords": [
+          "burst",
+          "normal daily"
+        ],
+        "expected_pages": [
+          1
+        ],
+        "got": [
+          {
+            "source_id": "internal_rapid_transfers",
+            "section": "Rapid Transfer (Velocity) Policy > VEL-1 Definition",
+            "page": 1,
+            "vec": 0.792,
+            "fts": 0.0
+          },
+          {
+            "source_id": "internal_rapid_transfers",
+            "section": "Internal Policy: Rapid Transfers",
+            "page": 1,
+            "vec": 0.7112,
+            "fts": 0.0
+          },
+          {
+            "source_id": "ffiec_appendix_f_red_flags",
+            "section": "BSA/AML manual, Appendix F red flags > 302 Refer to SAR Advisory Key Terms.",
+            "page": 3,
+            "vec": 0.7007,
+            "fts": 0.7
+          },
+          {
+            "source_id": "ffiec_appendix_f_red_flags",
+            "section": "BSA/AML manual, Appendix F red flags > 302 Refer to SAR Advisory Key Terms.",
+            "page": 7,
+            "vec": 0.0,
+            "fts": 1.0
+          },
+          {
+            "source_id": "internal_impossible_travel",
+            "section": "Impossible Travel Policy > TRV-1 Definition",
+            "page": 1,
+            "vec": 0.7447,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": true
+      },
+      {
+        "id": "RAG-HO-04",
+        "kind": "single",
+        "scope": "us",
+        "query": "What does the FinCEN 2025 CMLN advisory say about drug proceeds and healthcare or human trafficking?",
+        "expected_sources": [
+          "fincen_2025_cmln_mules"
+        ],
+        "expected_keywords": [
+          "human trafficking",
+          "healthcare"
+        ],
+        "expected_pages": [
+          4
+        ],
+        "got": [
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks",
+            "page": 2,
+            "vec": 0.7356,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks",
+            "page": 1,
+            "vec": 0.7944,
+            "fts": 0.9
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > 3 FATF, 2006.",
+            "page": 32,
+            "vec": 0.0,
+            "fts": 0.9
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks",
+            "page": 2,
+            "vec": 0.7744,
+            "fts": 1.1
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "section": "2025 advisory on Chinese money laundering networks > 1030.320(d).",
+            "page": 11,
+            "vec": 0.7487,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": false,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-18",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 3 of the FATF India evaluation discuss about legal systems and operational issues?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_keywords": [
+          "legal systems",
+          "operational"
+        ],
+        "expected_pages": [
+          90
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > CHAPTER 3. LEGAL SYSTEMS AND OPERATIONAL ISSUES | 73",
+            "page": 75,
+            "vec": 0.0,
+            "fts": 1.5
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 5 250.10",
+            "page": 113,
+            "vec": 0.7268,
+            "fts": 0.0
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "section": "KYC Directions for commercial banks, updated 27 Nov 2026 > 2025 (Updated as on November 27, 2026)",
+            "page": 3,
+            "vec": 0.7227,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > REFERENCES",
+            "page": 51,
+            "vec": 0.0,
+            "fts": 1.9
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 85 Includes data on information used for identifying assets or criminal proceeds, undisclosed",
+            "page": 83,
+            "vec": 0.7177,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-20",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does the late Technical Compliance Annex of the FATF India evaluation report discuss near page 312 to 330?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_keywords": [
+          "technical compliance"
+        ],
+        "expected_pages": [
+          312,
+          330
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 2011 (2011 and 2022). Based on the OM, the next iteration of the NRA will be concluded in 2025.",
+            "page": 239,
+            "vec": 0.8079,
+            "fts": 1.9
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 292 | TECHNICAL COMPLIANCE ANNEX",
+            "page": 294,
+            "vec": 0.7693,
+            "fts": 1.3
+          },
+          {
+            "source_id": "fatf_professional_ml_2018",
+            "section": "Professional Money Laundering > REFERENCES",
+            "page": 51,
+            "vec": 0.0,
+            "fts": 1.8
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 184 See section 1.4.5 in Chapter 1.",
+            "page": 309,
+            "vec": 0.7588,
+            "fts": 1.1
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "section": "India mutual evaluation report > 165 The Enabling Framework for Regulatory Sandbox was published by RBI on 13 August 2019,",
+            "page": 281,
+            "vec": 0.7513,
+            "fts": 0.0
+          }
+        ],
+        "hit_doc": true,
+        "hit_section": true,
+        "hit_page": false
+      }
+    ]
+  }
+}
