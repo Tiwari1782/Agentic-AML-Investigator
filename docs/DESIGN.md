@@ -1,11 +1,11 @@
 # System Design
 
 ## Current Architecture
-- **Frontend (`client/`):** React 19.2.4, Vite 8.0.1, React Router 7, Tailwind CSS 3.4, Axios, Recharts, Framer Motion, `react-force-graph-2d`, `jspdf`, `socket.io-client`.
+- **Frontend (`client/`):** React 19.2.4, Vite 8.0.1, React Router 7, Tailwind CSS 3.4, Axios, Recharts, Framer Motion, `react-force-graph-2d`, `jspdf`, `pdfjs-dist`, native WebSockets.
   - `Admin.jsx` is a thin container composing 16 modular panels under `client/src/components/admin/` (`AdminModals`, `LiveTicker`, `StatsRow`, `LiquidityAndMintRow`, `SecondaryAnalyticsRow`, `InspectorAndLogsRow`, `AuditChainPanel`, `LoanClearancePanel`, `ExplainAndFraudPanels`, `LaunderingRingsPanel`, `TimeMachinePanel`, `SystemMonitorPanel`, `UserManagementPanel`, `WindowAnalyticsPanel`, `BackupPanel`, `MvccSandboxPanel`).
   - `Dashboard.jsx` is a thin container composing 7 modular files under `client/src/components/dashboard/` (`OverviewTab`, `AnalyticsTab`, `ScheduledTab`, `UnderwritingTab`, `TransferConfirmModal`, `TransactionDetailModal`, `statementPdf`).
-- **Backend (`server/`):** Express 4.19.2, Socket.IO 4.8.3, `mysql2`, JWT `HttpOnly` cookies, `bcryptjs`, `express-validator`, `express-rate-limit`.
-- **Database (`server/schema.sql`):** MySQL 8 (tables, composite indexes, triggers, stored procedures, views, scheduled events).
+- **Backend (`backend/`):** FastAPI, async SQLAlchemy, Alembic (`0001`–`0005`), JWT `HttpOnly` cookies, `bcrypt`, `slowapi`, native WebSockets, 4 FastMCP servers.
+- **Database:** Neon PostgreSQL with `pgcrypto` and `pgvector` (tables, composite indexes, HNSW/GIN indexes, advisory-locked hash-chain triggers, append-only audit logs). *(Legacy Node/MySQL `server/` archived at local git tag `node-mysql-version`.)*
 
 ## Target Data Flow (LedgerSentinel)
 ```text

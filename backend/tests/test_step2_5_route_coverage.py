@@ -1,19 +1,40 @@
 import re
-from pathlib import Path
 
 from app.main import create_app
 
-
-def _extract_node_admin_routes() -> set[tuple[str, str]]:
-    node_routes_path = Path(__file__).resolve().parents[2] / "server" / "routes" / "adminRoutes.js"
-    src = node_routes_path.read_text(encoding="utf-8")
-    matches = re.findall(r"router\.(get|post|put|patch|delete)\(\s*['\"]([^'\"]+)['\"]", src)
-    routes = set()
-    for method, sub_path in matches:
-        # Normalize :param syntax to FastAPI {param} placeholders for structural matching
-        norm = re.sub(r":[A-Za-z_][A-Za-z0-9_]*", "{param}", f"/api/admin{sub_path}")
-        routes.add((method.upper(), norm))
-    return routes
+# Snapshot of the 29 admin routes ported from legacy Node server/routes/adminRoutes.js
+# (archived at git tag `node-mysql-version`).
+LEGACY_ADMIN_ROUTES: set[tuple[str, str]] = {
+    ("GET", "/api/admin/account/{param}"),
+    ("GET", "/api/admin/audit-chain-verify"),
+    ("GET", "/api/admin/audit-trail"),
+    ("GET", "/api/admin/backup"),
+    ("GET", "/api/admin/backup/info"),
+    ("GET", "/api/admin/chart"),
+    ("GET", "/api/admin/dashboard"),
+    ("GET", "/api/admin/dbms-concepts"),
+    ("GET", "/api/admin/explain-fraud"),
+    ("GET", "/api/admin/fraud-alerts"),
+    ("GET", "/api/admin/fraud-summary"),
+    ("GET", "/api/admin/laundering-rings"),
+    ("GET", "/api/admin/pending-loans"),
+    ("GET", "/api/admin/phase3-stats"),
+    ("GET", "/api/admin/spatial-logs"),
+    ("GET", "/api/admin/system-monitor"),
+    ("GET", "/api/admin/system-status"),
+    ("GET", "/api/admin/ticker"),
+    ("GET", "/api/admin/user/{param}"),
+    ("GET", "/api/admin/users"),
+    ("GET", "/api/admin/window-analytics"),
+    ("DELETE", "/api/admin/user/{param}"),
+    ("PATCH", "/api/admin/freeze/{param}"),
+    ("PATCH", "/api/admin/user/{param}/reset-password"),
+    ("POST", "/api/admin/isolation-test"),
+    ("POST", "/api/admin/loan/{param}/{param}"),
+    ("POST", "/api/admin/point-in-time"),
+    ("POST", "/api/admin/supply"),
+    ("POST", "/api/admin/system-lockdown"),
+}
 
 
 def _extract_fastapi_admin_routes() -> set[tuple[str, str]]:
@@ -29,8 +50,7 @@ def _extract_fastapi_admin_routes() -> set[tuple[str, str]]:
 
 
 def test_every_node_admin_route_exists_in_fastapi():
-    node_routes = _extract_node_admin_routes()
     py_routes = _extract_fastapi_admin_routes()
-    missing = node_routes - py_routes
-    assert len(node_routes) == 29, f"Expected 29 Node admin routes, found {len(node_routes)}"
+    missing = LEGACY_ADMIN_ROUTES - py_routes
+    assert len(LEGACY_ADMIN_ROUTES) == 29
     assert not missing, f"Missing FastAPI admin routes: {sorted(missing)}"
