@@ -1,0 +1,113 @@
+/* Scoped theme tokens strictly for Landing page (does not alter other screens) */
+.landing-scope {
+  --lp-bg: #FCFBF8;
+  --lp-card: #FFFFFF;
+  --lp-card-soft: #F4F3EE;
+  --lp-heading: #0F172A;
+  --lp-text: #475569;
+  --lp-muted: #64748B;
+  --lp-border: rgba(15, 23, 42, 0.10);
+  --lp-accent: #059669;
+  --lp-accent-text: #047857;
+  --lp-accent-soft: rgba(5, 150, 105, 0.10);
+  --lp-hero-a: #D1FAE5;
+  --lp-hero-b: #DBEAFE;
+  --lp-amber: #D97706;
+  --lp-amber-text: #B45309;
+  --lp-amber-soft: rgba(217, 119, 6, 0.12);
+  --lp-rose: #E11D48;
+  --lp-rose-text: #BE123C;
+  --lp-rose-soft: rgba(225, 29, 72, 0.10);
+  --lp-glass: rgba(252, 251, 248, 0.78);
+  --lp-neu: 0 10px 30px -12px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --lp-neu-inset: inset 0 2px 6px rgba(15, 23, 42, 0.06);
+
+  background-color: var(--lp-bg);
+  color: var(--lp-text);
+  min-height: 100vh;
+}
+
+.dark .landing-scope {
+  --lp-bg: #0B1220;
+  --lp-card: #131C2E;
+  --lp-card-soft: #0F1729;
+  --lp-heading: #F1F5F9;
+  --lp-text: #A8B4C6;
+  --lp-muted: #94A3B8;
+  --lp-border: rgba(241, 245, 249, 0.10);
+  --lp-accent: #34D399;
+  --lp-accent-text: #34D399;
+  --lp-accent-soft: rgba(52, 211, 153, 0.14);
+  --lp-hero-a: #0F2E2A;
+  --lp-hero-b: #14233F;
+  --lp-amber: #D97706;
+  --lp-amber-text: #FBBF24;
+  --lp-amber-soft: rgba(217, 119, 6, 0.18);
+  --lp-rose: #E11D48;
+  --lp-rose-text: #FB7185;
+  --lp-rose-soft: rgba(225, 29, 72, 0.18);
+  --lp-glass: rgba(11, 18, 32, 0.76);
+  --lp-neu: 0 16px 36px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --lp-neu-inset: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.lp-hero-panel {
+  background: linear-gradient(135deg, var(--lp-hero-a) 0%, var(--lp-hero-b) 100%);
+  border: 1px solid var(--lp-border);
+  box-shadow: var(--lp-neu);
+}
+
+.lp-card {
+  background: var(--lp-card);
+  border: 1px solid var(--lp-border);
+  box-shadow: var(--lp-neu);
+}
+
+.lp-glass-nav {
+  background: var(--lp-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--lp-border);
+  box-shadow: var(--lp-neu);
+}
+
+.lp-heading {
+  color: var(--lp-heading);
+}
+
+.lp-text {
+  color: var(--lp-text);
+}
+
+.lp-accent-btn {
+  background: var(--lp-accent);
+  color: #FFFFFF;
+}
+
+.dark .lp-accent-btn {
+  color: #052E16;
+}
+
+.lp-dotted-trail {
+  stroke-dasharray: 4 7;
+  animation: lp-dash 18s linear infinite;
+}
+
+@keyframes lp-dash {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-dotted-trail {
+    animation: none;
+  }
+  .landing-scope *,
+  .landing-scope *::before,
+  .landing-scope *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
