@@ -17,6 +17,13 @@ from app.models.core import (
     Transaction,
     User,
 )
+from app.models.rag import (
+    PolicyChunk,
+    PolicyDocument,
+    RagEvalResult,
+    RagEvalRun,
+    RagQueryLog,
+)
 
 __all__ = [
     "User",
@@ -34,4 +41,9 @@ __all__ = [
     "EvalResult",
     "AgentRun",
     "ProposedAction",
+    "PolicyDocument",
+    "PolicyChunk",
+    "RagEvalRun",
+    "RagEvalResult",
+    "RagQueryLog",
 ]
