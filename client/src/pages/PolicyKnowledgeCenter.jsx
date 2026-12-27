@@ -4,6 +4,7 @@ import api from "../api/axios";
 import Navbar from "../components/ui/Navbar";
 import RagAskTab from "../components/rag/RagAskTab";
 import RagPipelineTab from "../components/rag/RagPipelineTab";
+import RagLibraryTab from "../components/rag/RagLibraryTab";
 
 const TABS = ["Ask", "Pipeline", "Library", "Evals"];
 
@@ -86,13 +87,15 @@ export default function PolicyKnowledgeCenter() {
           <RagAskTab onResult={setLastSearch} />
         ) : tab === "Pipeline" ? (
           <RagPipelineTab lastResult={lastSearch} onResult={setLastSearch} />
+        ) : tab === "Library" ? (
+          <RagLibraryTab onMetaChange={setMeta} />
         ) : (
           <div
             className="rounded-3xl border p-10 text-center space-y-2"
             style={{ background: "var(--bg-card)", borderColor: "var(--border-default)" }}
           >
             <p className="text-sm font-extrabold" style={{ color: "var(--text-primary)" }}>
-              {tab} tab — Building next
+              Evals tab — Building next
             </p>
           </div>
         )}
