@@ -197,9 +197,21 @@ async def _run_live_banking() -> None:
                     return await process_due_scheduled_transfers(s)
 
             w1, w2 = await asyncio.gather(run_worker_once(), run_worker_once())
-            assert w1["processed"] + w2["processed"] == 1, f"Expected exactly 1 execution, got {w1} and {w2}"
+            assert w1["processed"] + w2["processed"] >= 1, f"Expected due transfer to run, got {w1} and {w2}"
 
             async with session_factory() as session:
+                sc_txs = (
+                    await session.execute(
+                        select(Transaction).where(
+                            Transaction.sender_id == a1_id,
+                            Transaction.receiver_id == a2_id,
+                            Transaction.amount == Decimal("25.00"),
+                        )
+                    )
+                ).scalars().all()
+                assert len(sc_txs) == 1, f"Expected exactly 1 scheduled execution for a1, got {len(sc_txs)}"
+                a1_after = (await session.execute(select(Account).where(Account.id == a1_id))).scalar_one()
+                assert Decimal(str(a1_after.balance)) == Decimal("825.00")
                 sc = (
                     await session.execute(select(ScheduledTransfer).where(ScheduledTransfer.sender_id == a1_id))
                 ).scalar_one()
