@@ -152,7 +152,7 @@ function ResultSection({ heading, payload, selectedKey, onSelect }) {
   );
 }
 
-export default function RagAskTab() {
+export default function RagAskTab({ onResult }) {
   const [query, setQuery] = useState("");
   const [scope, setScope] = useState("us");
   const [loading, setLoading] = useState(false);
@@ -177,6 +177,7 @@ export default function RagAskTab() {
         top_k: 5,
       });
       setResponse(res.data);
+      onResult?.(res.data);
       const first = res.data?.separate_sections
         ? res.data?.us?.results?.[0] || res.data?.in?.results?.[0]
         : res.data?.results?.[0];

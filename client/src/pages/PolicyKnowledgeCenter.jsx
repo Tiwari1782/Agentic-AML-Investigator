@@ -3,6 +3,7 @@ import { BookOpen, Database } from "lucide-react";
 import api from "../api/axios";
 import Navbar from "../components/ui/Navbar";
 import RagAskTab from "../components/rag/RagAskTab";
+import RagPipelineTab from "../components/rag/RagPipelineTab";
 
 const TABS = ["Ask", "Pipeline", "Library", "Evals"];
 
@@ -14,6 +15,7 @@ function formatMb(bytes) {
 export default function PolicyKnowledgeCenter() {
   const [tab, setTab] = useState("Ask");
   const [meta, setMeta] = useState({ count: 0, total_storage_bytes: 0 });
+  const [lastSearch, setLastSearch] = useState(null);
 
   useEffect(() => {
     api
@@ -81,17 +83,16 @@ export default function PolicyKnowledgeCenter() {
         </nav>
 
         {tab === "Ask" ? (
-          <RagAskTab />
+          <RagAskTab onResult={setLastSearch} />
+        ) : tab === "Pipeline" ? (
+          <RagPipelineTab lastResult={lastSearch} onResult={setLastSearch} />
         ) : (
           <div
             className="rounded-3xl border p-10 text-center space-y-2"
             style={{ background: "var(--bg-card)", borderColor: "var(--border-default)" }}
           >
             <p className="text-sm font-extrabold" style={{ color: "var(--text-primary)" }}>
-              {tab} tab — Ready to build next
-            </p>
-            <p className="text-xs max-w-md mx-auto" style={{ color: "var(--text-secondary)" }}>
-              As requested, the Ask tab with PDF.js on-page highlighting and Markdown section viewer is built first for your review before adding Pipeline, Library, and Evals.
+              {tab} tab — Building next
             </p>
           </div>
         )}
