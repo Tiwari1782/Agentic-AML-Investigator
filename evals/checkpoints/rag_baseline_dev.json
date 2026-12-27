@@ -1,0 +1,664 @@
+{
+  "vector": {
+    "mode": "vector",
+    "split": "dev",
+    "question_count": 24,
+    "answerable_count": 21,
+    "unanswerable_count": 3,
+    "hits_at_5": 21,
+    "recall_at_5": 1.0,
+    "mrr": 0.9167,
+    "page_hits": 17,
+    "page_total": 20,
+    "page_hit_rate": 0.85,
+    "refusals": 0,
+    "refusal_rate": 0.0,
+    "jurisdiction_leaks": 0,
+    "duration_ms": 33596,
+    "per_document": {
+      "fatf_india_evaluation_2024": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "fatf_professional_ml_2018": {
+        "hits": 2,
+        "total": 3,
+        "recall": 0.6667
+      },
+      "ffiec_appendix_f_red_flags": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "fincen_2025_cmln_mules": {
+        "hits": 4,
+        "total": 4,
+        "recall": 1.0
+      },
+      "fiu_ind_brochure": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "fiu_ind_str_trends": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "internal_impossible_travel": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_laundering_rings": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_mule_accounts": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "internal_structuring": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "rbi_kyc_commercial_banks_2025": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      }
+    },
+    "per_scope": {
+      "in": {
+        "hits": 8,
+        "total": 8,
+        "recall": 1.0
+      },
+      "us": {
+        "hits": 13,
+        "total": 13,
+        "recall": 1.0
+      }
+    },
+    "failures": [
+      {
+        "id": "RAG-DEV-14",
+        "kind": "single",
+        "scope": "in",
+        "query": "What emerging trends in STRs are reported in Chapter 8 of the FIU-IND STR trend analysis report?",
+        "expected_sources": [
+          "fiu_ind_str_trends"
+        ],
+        "expected_pages": [
+          25
+        ],
+        "got": [
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 2,
+            "vec": 0.7892724243619009,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 63,
+            "vec": 0.7853535987963958,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 79,
+            "vec": 0.7850356402844848,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 84,
+            "vec": 0.7831284375098471,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 6,
+            "vec": 0.7745084975858796,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-DEV-19",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 1 of the FATF India mutual evaluation report say about ML/TF risks and context?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_pages": [
+          20,
+          36
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 239,
+            "vec": 0.842075260073675,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 44,
+            "vec": 0.8197003925384151,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 21,
+            "vec": 0.8170763043352288,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 35,
+            "vec": 0.7982369671839898,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 5,
+            "vec": 0.7948075090120801,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-DEV-20",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 6 on Supervision in the FATF India evaluation say about understanding ML/TF risks?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_pages": [
+          180,
+          184
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 181,
+            "vec": 0.8127706015394333,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 179,
+            "vec": 0.8017500163691866,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 170,
+            "vec": 0.8008753065208281,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 239,
+            "vec": 0.7977830399433067,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 21,
+            "vec": 0.7967295278319446,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-DEV-22",
+        "kind": "unanswerable",
+        "scope": "us",
+        "query": "What is the official filing fee in euros for submitting an airline baggage claim in France?",
+        "confidence": "high",
+        "top_result": "[Professional Money Laundering \u00b7 Professional Money Laundering \u00b7 p.3 \u00b7 INTL]"
+      },
+      {
+        "id": "RAG-DEV-23",
+        "kind": "unanswerable",
+        "scope": "in",
+        "query": "What is the exact recipe and cooking temperature for baking sourdough bread in Mumbai?",
+        "confidence": "partial",
+        "top_result": "[India mutual evaluation report \u00b7 India mutual evaluation report > 181. False statement on oath or affirmation to \u00b7 p.314 \u00b7 IN]"
+      },
+      {
+        "id": "RAG-DEV-24",
+        "kind": "unanswerable",
+        "scope": "us",
+        "query": "What was the winning lottery jackpot number in Texas on February 14 2029?",
+        "confidence": "partial",
+        "top_result": "[2025 advisory on Chinese money laundering networks \u00b7 2025 advisory on Chinese money laundering networks \u00b7 p.2 \u00b7 US]"
+      }
+    ]
+  },
+  "hybrid": {
+    "mode": "hybrid",
+    "split": "dev",
+    "question_count": 24,
+    "answerable_count": 21,
+    "unanswerable_count": 3,
+    "hits_at_5": 21,
+    "recall_at_5": 1.0,
+    "mrr": 0.9167,
+    "page_hits": 17,
+    "page_total": 20,
+    "page_hit_rate": 0.85,
+    "refusals": 0,
+    "refusal_rate": 0.0,
+    "jurisdiction_leaks": 0,
+    "duration_ms": 32154,
+    "per_document": {
+      "fatf_india_evaluation_2024": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "fatf_professional_ml_2018": {
+        "hits": 2,
+        "total": 3,
+        "recall": 0.6667
+      },
+      "ffiec_appendix_f_red_flags": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "fincen_2025_cmln_mules": {
+        "hits": 4,
+        "total": 4,
+        "recall": 1.0
+      },
+      "fiu_ind_brochure": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "fiu_ind_str_trends": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "internal_impossible_travel": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_laundering_rings": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_mule_accounts": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "internal_structuring": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "rbi_kyc_commercial_banks_2025": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      }
+    },
+    "per_scope": {
+      "in": {
+        "hits": 8,
+        "total": 8,
+        "recall": 1.0
+      },
+      "us": {
+        "hits": 13,
+        "total": 13,
+        "recall": 1.0
+      }
+    },
+    "failures": [
+      {
+        "id": "RAG-DEV-14",
+        "kind": "single",
+        "scope": "in",
+        "query": "What emerging trends in STRs are reported in Chapter 8 of the FIU-IND STR trend analysis report?",
+        "expected_sources": [
+          "fiu_ind_str_trends"
+        ],
+        "expected_pages": [
+          25
+        ],
+        "got": [
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 6,
+            "vec": 0.7621,
+            "fts": 0.001
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 2,
+            "vec": 0.7893,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 63,
+            "vec": 0.7854,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 79,
+            "vec": 0.785,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 84,
+            "vec": 0.7831,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-DEV-19",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 1 of the FATF India mutual evaluation report say about ML/TF risks and context?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_pages": [
+          20,
+          36
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 239,
+            "vec": 0.8421,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 44,
+            "vec": 0.8197,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 21,
+            "vec": 0.8171,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 35,
+            "vec": 0.7982,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 5,
+            "vec": 0.7948,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-DEV-20",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 6 on Supervision in the FATF India evaluation say about understanding ML/TF risks?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_pages": [
+          180,
+          184
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 181,
+            "vec": 0.8128,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 179,
+            "vec": 0.8018,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 170,
+            "vec": 0.8009,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 239,
+            "vec": 0.7978,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 21,
+            "vec": 0.7967,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-DEV-22",
+        "kind": "unanswerable",
+        "scope": "us",
+        "query": "What is the official filing fee in euros for submitting an airline baggage claim in France?",
+        "confidence": "high",
+        "top_result": "[Professional Money Laundering \u00b7 Professional Money Laundering \u00b7 p.3 \u00b7 INTL]"
+      },
+      {
+        "id": "RAG-DEV-23",
+        "kind": "unanswerable",
+        "scope": "in",
+        "query": "What is the exact recipe and cooking temperature for baking sourdough bread in Mumbai?",
+        "confidence": "partial",
+        "top_result": "[India mutual evaluation report \u00b7 India mutual evaluation report > 181. False statement on oath or affirmation to \u00b7 p.314 \u00b7 IN]"
+      },
+      {
+        "id": "RAG-DEV-24",
+        "kind": "unanswerable",
+        "scope": "us",
+        "query": "What was the winning lottery jackpot number in Texas on February 14 2029?",
+        "confidence": "partial",
+        "top_result": "[2025 advisory on Chinese money laundering networks \u00b7 2025 advisory on Chinese money laundering networks \u00b7 p.2 \u00b7 US]"
+      }
+    ]
+  },
+  "hybrid_rerank": {
+    "mode": "hybrid_rerank",
+    "split": "dev",
+    "question_count": 24,
+    "answerable_count": 21,
+    "unanswerable_count": 3,
+    "hits_at_5": 21,
+    "recall_at_5": 1.0,
+    "mrr": 0.9762,
+    "page_hits": 19,
+    "page_total": 20,
+    "page_hit_rate": 0.95,
+    "refusals": 0,
+    "refusal_rate": 0.0,
+    "jurisdiction_leaks": 0,
+    "duration_ms": 113880,
+    "per_document": {
+      "fatf_india_evaluation_2024": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "fatf_professional_ml_2018": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "ffiec_appendix_f_red_flags": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "fincen_2025_cmln_mules": {
+        "hits": 4,
+        "total": 4,
+        "recall": 1.0
+      },
+      "fiu_ind_brochure": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "fiu_ind_str_trends": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "internal_impossible_travel": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_laundering_rings": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_mule_accounts": {
+        "hits": 1,
+        "total": 2,
+        "recall": 0.5
+      },
+      "internal_structuring": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "rbi_kyc_commercial_banks_2025": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      }
+    },
+    "per_scope": {
+      "in": {
+        "hits": 8,
+        "total": 8,
+        "recall": 1.0
+      },
+      "us": {
+        "hits": 13,
+        "total": 13,
+        "recall": 1.0
+      }
+    },
+    "failures": [
+      {
+        "id": "RAG-DEV-14",
+        "kind": "single",
+        "scope": "in",
+        "query": "What emerging trends in STRs are reported in Chapter 8 of the FIU-IND STR trend analysis report?",
+        "expected_sources": [
+          "fiu_ind_str_trends"
+        ],
+        "expected_pages": [
+          25
+        ],
+        "got": [
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 6,
+            "vec": 0.7621,
+            "fts": 0.001
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 6,
+            "vec": 0.7745,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 80,
+            "vec": 0.7661,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 2,
+            "vec": 0.7893,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 79,
+            "vec": 0.785,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-DEV-22",
+        "kind": "unanswerable",
+        "scope": "us",
+        "query": "What is the official filing fee in euros for submitting an airline baggage claim in France?",
+        "confidence": "high",
+        "top_result": "[Professional Money Laundering \u00b7 Professional Money Laundering \u00b7 p.3 \u00b7 INTL]"
+      },
+      {
+        "id": "RAG-DEV-23",
+        "kind": "unanswerable",
+        "scope": "in",
+        "query": "What is the exact recipe and cooking temperature for baking sourdough bread in Mumbai?",
+        "confidence": "partial",
+        "top_result": "[India mutual evaluation report \u00b7 India mutual evaluation report > 308 | TECHNICAL COMPLIANCE ANNEX \u00b7 p.310 \u00b7 IN]"
+      },
+      {
+        "id": "RAG-DEV-24",
+        "kind": "unanswerable",
+        "scope": "us",
+        "query": "What was the winning lottery jackpot number in Texas on February 14 2029?",
+        "confidence": "partial",
+        "top_result": "[2025 advisory on Chinese money laundering networks \u00b7 2025 advisory on Chinese money laundering networks > 26. See China Investment Climate Statement, supra note 15. \u00b7 p.4 \u00b7 US]"
+      }
+    ]
+  }
+}

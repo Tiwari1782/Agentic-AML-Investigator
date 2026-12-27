@@ -16,7 +16,26 @@ from app.services.investigator_agent import mask_uuids
 
 _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 _ACCT_RE = re.compile(r"\bFL\d{6,}\b", re.IGNORECASE)
-_HEADING_NUM_RE = re.compile(r"^(?:\d+(?:\.\d+){0,3}|Chapter\s+\d+|Section\s+\d+|Appendix\s+[A-Z])[\s.:\-]+(.{3,90})$", re.IGNORECASE)
+_HEADING_NUM_RE = re.compile(
+    r"^(?:\d+(?:\.\d+){0,2}|Chapter\s+\d+|Section\s+\d+|Appendix\s+[A-Z]|Box\s+\d+(?:\.\d+)?)[\s.:\-–—]+([A-Z][^\n]{2,78})$"
+)
+_FOOTNOTE_NOISE_RE = re.compile(
+    r"(?:\bsee\b|\bsupra\b|\bibid\b|\binserted\s+vide\b|\bnotification\s+no\.|\bu\.s\.c\.|\bcfr\b|\bpage\s+\d+|©|\|)",
+    re.IGNORECASE,
+)
+
+
+def _is_real_heading(norm: str) -> bool:
+    if len(norm) > 90 or len(norm) < 5:
+        return False
+    if norm.endswith(".") or norm.endswith(";") or norm.endswith(","):
+        return False
+    if _FOOTNOTE_NOISE_RE.search(norm):
+        return False
+    # Reject bare table-of-contents lines with dot leaders
+    if "...." in norm or " . . " in norm:
+        return False
+    return bool(_HEADING_NUM_RE.match(norm))
 
 MAX_CHUNK_CHARS = 1200
 CHUNK_OVERLAP_CHARS = 150
@@ -156,7 +175,7 @@ def parse_pdf_chunks(
                     continue
                 if re.fullmatch(r"\d{1,4}", norm):  # bare page numbers
                     continue
-                if _HEADING_NUM_RE.match(norm) and len(norm) <= 95:
+                if _is_real_heading(norm):
                     section_stack = [doc_title[:60], norm[:110]]
                 filtered_lines.append(norm)
 

@@ -8,6 +8,8 @@ Safety & jurisdiction invariants:
 - Returns confidence (`high` | `partial` | `not_found`) so answers never guess.
 """
 
+import hashlib
+import re
 import time
 from typing import Any
 
@@ -25,8 +27,37 @@ JURISDICTION_GROUPS: dict[str, list[str]] = {
 }
 
 RRF_K = 60
-MIN_VECTOR_SIM_PARTIAL = 0.42
-MIN_VECTOR_SIM_HIGH = 0.56
+# Calibrated on dev split (BAAI/bge-small-en-v1.5 + Xenova/ms-marco-MiniLM-L-6-v2):
+# Unanswerable dev queries scored rr <= -10.0 (even when vec reached 0.673);
+# answerable dev queries scored rr >= -0.4 (top hit >= +2.0).
+MIN_RERANK_PARTIAL = -4.0
+MIN_RERANK_HIGH = 0.0
+MIN_VECTOR_SIM_PARTIAL = 0.68
+MIN_VECTOR_SIM_HIGH = 0.75
+DEFAULT_MAX_PER_DOC = 2
+
+_STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "are", "was", "were",
+    "what", "when", "where", "which", "who", "how", "does", "did", "can", "could",
+    "should", "would", "about", "into", "under", "over", "between", "both", "any",
+    "all", "its", "their", "have", "has", "had", "not", "but", "they", "them",
+    "say", "says", "tell", "give", "list", "show", "explain", "describe", "compare",
+    "may", "might", "will", "there", "here", "than", "then", "also", "such",
+}
+_TOKEN_RE = re.compile(r"[A-Za-z0-9]{3,}")
+
+
+def _build_or_tsquery(query: str) -> str:
+    """Build a safe OR tsquery from meaningful tokens (no raw user syntax)."""
+    seen: list[str] = []
+    for tok in _TOKEN_RE.findall(query or ""):
+        low = tok.lower()
+        if low in _STOPWORDS or low in seen:
+            continue
+        seen.append(low)
+        if len(seen) >= 12:
+            break
+    return " | ".join(seen)
 
 
 def _allowed_jurisdictions(scope: str) -> list[str]:
@@ -68,8 +99,11 @@ async def _fts_search(
     db: AsyncSession,
     query: str,
     allowed: list[str],
-    limit: int = 15,
+    limit: int = 20,
 ) -> list[dict[str, Any]]:
+    or_query = _build_or_tsquery(query)
+    if not or_query:
+        return []
     rows = (
         await db.execute(
             text(
@@ -77,21 +111,57 @@ async def _fts_search(
                 SELECT c.id, c.document_id, c.source_id, d.title, c.authority,
                        c.jurisdiction, c.section, c.page, c.chunk_index,
                        c.content_masked, d.synthetic, d.effective_date, d.doc_type,
-                       ts_rank_cd(c.tsv, plainto_tsquery('english', :q)) AS fts_score
+                       ts_rank_cd(c.tsv, to_tsquery('english', :q)) AS fts_score
                 FROM policy_chunks c
                 JOIN policy_documents d ON d.id = c.document_id
                 WHERE d.approved = true
                   AND d.index_status = 'INDEXED'
                   AND c.jurisdiction = ANY(:allowed)
-                  AND c.tsv @@ plainto_tsquery('english', :q)
+                  AND c.tsv @@ to_tsquery('english', :q)
                 ORDER BY fts_score DESC
                 LIMIT :lim
                 """
             ),
-            {"q": query, "allowed": allowed, "lim": limit},
+            {"q": or_query, "allowed": allowed, "lim": limit},
         )
     ).mappings().all()
     return [dict(r) for r in rows]
+
+
+def _select_diverse_unique(
+    candidates: list[dict[str, Any]],
+    top_k: int,
+    max_per_doc: int = DEFAULT_MAX_PER_DOC,
+) -> list[dict[str, Any]]:
+    """Deduplicate near-identical snippets and cap chunks per doc so one PDF cannot crowd out others."""
+    seen_text: set[str] = set()
+    unique: list[dict[str, Any]] = []
+    for c in candidates:
+        norm = re.sub(r"\s+", " ", (c.get("content_masked") or "").lower()).strip()[:200]
+        fp = hashlib.sha256(norm.encode("utf-8")).hexdigest()
+        if fp in seen_text:
+            continue
+        seen_text.add(fp)
+        unique.append(c)
+
+    picked: list[dict[str, Any]] = []
+    overflow: list[dict[str, Any]] = []
+    doc_counts: dict[str, int] = {}
+    for c in unique:
+        sid = str(c.get("source_id") or "")
+        if doc_counts.get(sid, 0) < max_per_doc:
+            picked.append(c)
+            doc_counts[sid] = doc_counts.get(sid, 0) + 1
+        else:
+            overflow.append(c)
+        if len(picked) >= top_k:
+            return picked
+
+    for c in overflow:
+        picked.append(c)
+        if len(picked) >= top_k:
+            break
+    return picked
 
 
 def _rrf_fuse(vec_hits: list[dict[str, Any]], fts_hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -190,19 +260,32 @@ async def search_policies_single(
             candidates = sorted(top_slice, key=lambda x: x.get("rerank_score", -999.0), reverse=True)
     stages.append({"stage": "rerank", "duration_ms": int((time.perf_counter() - t_rr) * 1000), "used": reranked_used})
 
-    top_hits = candidates[:safe_k]
+    top_hits = _select_diverse_unique(candidates, safe_k)
     if include_neighbors and top_hits:
         await _attach_neighbors(db, top_hits)
 
-    # Weak-evidence guard: report not_found or partial instead of guessing.
+    # Weak-evidence guard calibrated on dev split (never guess on out-of-scope queries).
     best_vec = max((float(h.get("vector_score") or 0.0) for h in top_hits), default=0.0)
-    has_fts = any(float(h.get("fts_score") or 0.0) > 0.0 for h in top_hits)
-    if not top_hits or (best_vec < MIN_VECTOR_SIM_PARTIAL and not has_fts):
+    best_rr = max(
+        (float(h["rerank_score"]) for h in top_hits if h.get("rerank_score") is not None),
+        default=None,
+    )
+    if not top_hits:
         confidence = "not_found"
-    elif best_vec >= MIN_VECTOR_SIM_HIGH or (best_vec >= MIN_VECTOR_SIM_PARTIAL and has_fts):
-        confidence = "high"
+    elif best_rr is not None:
+        if best_rr < MIN_RERANK_PARTIAL:
+            confidence = "not_found"
+        elif best_rr >= MIN_RERANK_HIGH:
+            confidence = "high"
+        else:
+            confidence = "partial"
     else:
-        confidence = "partial"
+        if best_vec < MIN_VECTOR_SIM_PARTIAL:
+            confidence = "not_found"
+        elif best_vec >= MIN_VECTOR_SIM_HIGH:
+            confidence = "high"
+        else:
+            confidence = "partial"
 
     clean_results = [
         {
