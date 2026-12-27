@@ -27,7 +27,7 @@ Status labels used throughout:
 | Phase 3: Append-only hash-chained audit logs + AI Command Center UI | **Built** | 5 tabs: Live, Pipeline, Evals, Audit, Approvals |
 | Phase 4: 4 FastMCP servers + single investigator agent + evals + CI gate | **Built** | Merged on `main` (`0f90f92`) |
 | Phase 5 Part 1–2: RAG schema, PDF/MD parser, local embeddings, hybrid search, `search_policies` MCP tool | **Built** | 13/13 docs `INDEXED`, 2,172 chunks, `0` duplicates |
-| Phase 5 Part 3–5: Guardrails/citations in agent, 40+ question RAG eval, `/admin/rag` UI | **Planned** | Not started yet |
+| Phase 5 Part 3–5: Guardrails, citations, SQL number checks, file storage, 48-Q RAG eval, `/admin/rag` UI (Ask/Pipeline/Library/Evals) | **Built** | 48-Q strict section eval persisted in Postgres; 13 files stored (`11.4 MB`, DB `27 MB -> 38 MB`) |
 | Phase 6: Multi-agent LangGraph split (Transaction, Network, Policy, Report) | **Planned** | Single agent runs today |
 | Phase 7: Traditional fraud ML model on public dataset (time split, PR-AUC) | **Planned** | Not started yet |
 
@@ -247,7 +247,15 @@ For a banking app with strict approval flags, jurisdiction filters, and 2,172–
 **Honest limitations on evals:**
 - **6 cases is a tiny dev set**, not proof of real-world accuracy.
 - A larger 96-case suite (`eval_suite_v2.json`: 51 `dev`, 45 `held_out_frozen`) is prepared on disk but **not yet executed in full** against the free LLM tier.
-- **RAG evals (`rag_eval_runs`):** **0 rows** — planned for Phase 5 Part 4 (40+ questions comparing vector-only vs hybrid vs hybrid+rerank, recall@5, MRR, citation accuracy, refusal rate).
+- **RAG evals (`rag-sec-v1-all`, 48 questions — persisted in PostgreSQL `rag_eval_runs`/`rag_eval_results`):**
+  - `vector`: `sec_recall@5=0.8333 (35/42)`, `doc_recall@5=1.0000`, `MRR=0.7389`, `page_hit=0.8000 (32/40)`, `refusal=1.0000 (6/6)`, `leaks=0`.
+  - `hybrid` (OR `to_tsquery`): `sec_recall@5=0.8333 (35/42)`, `doc_recall@5=1.0000`, `MRR=0.7440`, `page_hit=0.8000 (32/40)`, `refusal=1.0000 (6/6)`, `leaks=0`.
+  - `hybrid_rerank` (local cross-encoder): **`sec_recall@5=0.8571 (36/42)`**, `doc_recall@5=1.0000`, **`MRR=0.8075`**, **`page_hit=0.8750 (35/40)`**, `refusal=1.0000 (6/6)`, `leaks=0`.
+- **Agent A/B eval (`eval_suite_v2.json`, same 6 `held_out_frozen` cases, zero tuning, `$0.00`):**
+  - **RAG OFF (`p5-ab-no-rag`):** `6/6 (1.0000)`, `false_alarms=0`, `missed_fraud=0`, `avg=59,710ms`, `p95=83,682ms`.
+  - **RAG ON (`p5-ab-with-rag`):** `6/6 (1.0000)`, `false_alarms=0`, `missed_fraud=0`, `avg=63,911ms`, `p95=70,935ms`.
+- **Policy file storage (migration `0005_policy_file_storage`):** 13 original PDF/MD files (`11,427,822` raw bytes) stored in Neon PostgreSQL (`policy_documents` went from `64 kB` → **`11 MB`**, full DB `27 MB` → **`38 MB`**).
+- **Still pending honestly:** full 45-case `held_out_frozen` agent batch run (only 6-case resumable batch run so far to stay inside free-tier limits).
 
 ---
 
