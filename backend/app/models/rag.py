@@ -13,6 +13,7 @@ from sqlalchemy import (
     Identity,
     Index,
     Integer,
+    LargeBinary,
     Numeric,
     String,
     Text,
@@ -54,6 +55,10 @@ class PolicyDocument(Base):
     approved: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
     sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
     file_path: Mapped[str] = mapped_column(String(300), nullable=False)
+    file_bytes: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
+    file_size_bytes: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    content_type: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    uploaded_by: Mapped[str | None] = mapped_column(String(120), nullable=True)
     page_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     chunk_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     index_status: Mapped[str] = mapped_column(String(16), nullable=False, server_default="PENDING")
