@@ -1,0 +1,970 @@
+{
+  "vector": {
+    "mode": "vector",
+    "split": "held_out",
+    "question_count": 24,
+    "answerable_count": 21,
+    "unanswerable_count": 3,
+    "hits_at_5": 21,
+    "recall_at_5": 1.0,
+    "mrr": 0.9381,
+    "page_hits": 15,
+    "page_total": 20,
+    "page_hit_rate": 0.75,
+    "refusals": 0,
+    "refusal_rate": 0.0,
+    "jurisdiction_leaks": 0,
+    "duration_ms": 33973,
+    "per_document": {
+      "fatf_india_evaluation_2024": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "fatf_professional_ml_2018": {
+        "hits": 4,
+        "total": 4,
+        "recall": 1.0
+      },
+      "ffiec_appendix_f_red_flags": {
+        "hits": 2,
+        "total": 3,
+        "recall": 0.6667
+      },
+      "fincen_2025_cmln_mules": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "fiu_ind_brochure": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "fiu_ind_str_trends": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "internal_investigation_procedure": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_rapid_transfers": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_structuring": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "rbi_kyc_commercial_banks_2025": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      }
+    },
+    "per_scope": {
+      "in": {
+        "hits": 10,
+        "total": 10,
+        "recall": 1.0
+      },
+      "us": {
+        "hits": 11,
+        "total": 11,
+        "recall": 1.0
+      }
+    },
+    "failures": [
+      {
+        "id": "RAG-HO-04",
+        "kind": "single",
+        "scope": "us",
+        "query": "What does the FinCEN 2025 CMLN advisory say about drug proceeds and healthcare or human trafficking?",
+        "expected_sources": [
+          "fincen_2025_cmln_mules"
+        ],
+        "expected_pages": [
+          4
+        ],
+        "got": [
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 1,
+            "vec": 0.7944232576398472,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 2,
+            "vec": 0.7743629755110396,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 2,
+            "vec": 0.7614417557244887,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 11,
+            "vec": 0.7486962896069036,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 1,
+            "vec": 0.7420380212317963,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-13",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Table 10 in the FIU-IND STR trend report show about mutual fund STRs?",
+        "expected_sources": [
+          "fiu_ind_str_trends"
+        ],
+        "expected_pages": [
+          18
+        ],
+        "got": [
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 24,
+            "vec": 0.8149796989523841,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 2,
+            "vec": 0.8148729624814597,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 19,
+            "vec": 0.8110314607620297,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 11,
+            "vec": 0.7996632098549398,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 28,
+            "vec": 0.7974864131245138,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-17",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Simplified KYC require for Senior Management list and proof of identity in the RBI Directions table?",
+        "expected_sources": [
+          "rbi_kyc_commercial_banks_2025"
+        ],
+        "expected_pages": [
+          51
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 268,
+            "vec": 0.7827865351907681,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 269,
+            "vec": 0.7686724889700083,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 205,
+            "vec": 0.7685615696238474,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 268,
+            "vec": 0.7641008811117486,
+            "fts": 0.0
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "page": 17,
+            "vec": 0.7600344729464834,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-18",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 3 of the FATF India evaluation discuss about legal systems and operational issues?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_pages": [
+          90
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 66,
+            "vec": 0.7516501709672011,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 113,
+            "vec": 0.7267538361118361,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 15,
+            "vec": 0.7227851238056158,
+            "fts": 0.0
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "page": 3,
+            "vec": 0.7226743237223222,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 83,
+            "vec": 0.7177235621068652,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-20",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does the late Technical Compliance Annex of the FATF India evaluation report discuss near page 312 to 330?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_pages": [
+          312,
+          330
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 239,
+            "vec": 0.8079210989545883,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 368,
+            "vec": 0.7712293590581146,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 294,
+            "vec": 0.7693285941320738,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 309,
+            "vec": 0.758780027163061,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 15,
+            "vec": 0.7573487695081756,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-22",
+        "kind": "unanswerable",
+        "scope": "us",
+        "query": "What is the warranty period in months for a Honda Civic hybrid battery sold in Japan?",
+        "confidence": "partial",
+        "top_result": "[Professional Money Laundering \u00b7 Professional Money Laundering > 20 \u2502 PROFESSIONAL MONEY LAUNDERING \u00b7 p.22 \u00b7 INTL]"
+      },
+      {
+        "id": "RAG-HO-23",
+        "kind": "unanswerable",
+        "scope": "in",
+        "query": "How do I configure a Kubernetes horizontal pod autoscaler for a Minecraft server?",
+        "confidence": "partial",
+        "top_result": "[Professional Money Laundering \u00b7 Professional Money Laundering > 4 \u2502 PROFESSIONAL MONEY LAUNDERING \u00b7 p.6 \u00b7 INTL]"
+      },
+      {
+        "id": "RAG-HO-24",
+        "kind": "unanswerable",
+        "scope": "us",
+        "query": "Which cricket team won the 2031 World Cup final and by how many wickets?",
+        "confidence": "partial",
+        "top_result": "[Professional Money Laundering \u00b7 Professional Money Laundering > 28 \u2502 PROFESSIONAL MONEY LAUNDERING \u00b7 p.30 \u00b7 INTL]"
+      }
+    ]
+  },
+  "hybrid": {
+    "mode": "hybrid",
+    "split": "held_out",
+    "question_count": 24,
+    "answerable_count": 21,
+    "unanswerable_count": 3,
+    "hits_at_5": 21,
+    "recall_at_5": 1.0,
+    "mrr": 0.9381,
+    "page_hits": 15,
+    "page_total": 20,
+    "page_hit_rate": 0.75,
+    "refusals": 0,
+    "refusal_rate": 0.0,
+    "jurisdiction_leaks": 0,
+    "duration_ms": 30068,
+    "per_document": {
+      "fatf_india_evaluation_2024": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "fatf_professional_ml_2018": {
+        "hits": 4,
+        "total": 4,
+        "recall": 1.0
+      },
+      "ffiec_appendix_f_red_flags": {
+        "hits": 2,
+        "total": 3,
+        "recall": 0.6667
+      },
+      "fincen_2025_cmln_mules": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "fiu_ind_brochure": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "fiu_ind_str_trends": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "internal_investigation_procedure": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_rapid_transfers": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_structuring": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "rbi_kyc_commercial_banks_2025": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      }
+    },
+    "per_scope": {
+      "in": {
+        "hits": 10,
+        "total": 10,
+        "recall": 1.0
+      },
+      "us": {
+        "hits": 11,
+        "total": 11,
+        "recall": 1.0
+      }
+    },
+    "failures": [
+      {
+        "id": "RAG-HO-04",
+        "kind": "single",
+        "scope": "us",
+        "query": "What does the FinCEN 2025 CMLN advisory say about drug proceeds and healthcare or human trafficking?",
+        "expected_sources": [
+          "fincen_2025_cmln_mules"
+        ],
+        "expected_pages": [
+          4
+        ],
+        "got": [
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 1,
+            "vec": 0.7944,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 2,
+            "vec": 0.7744,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 2,
+            "vec": 0.7614,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 11,
+            "vec": 0.7487,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 1,
+            "vec": 0.742,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-13",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Table 10 in the FIU-IND STR trend report show about mutual fund STRs?",
+        "expected_sources": [
+          "fiu_ind_str_trends"
+        ],
+        "expected_pages": [
+          18
+        ],
+        "got": [
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 24,
+            "vec": 0.815,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 2,
+            "vec": 0.8149,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 19,
+            "vec": 0.811,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 11,
+            "vec": 0.7997,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 28,
+            "vec": 0.7975,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-17",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Simplified KYC require for Senior Management list and proof of identity in the RBI Directions table?",
+        "expected_sources": [
+          "rbi_kyc_commercial_banks_2025"
+        ],
+        "expected_pages": [
+          51
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 268,
+            "vec": 0.7828,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 269,
+            "vec": 0.7687,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 205,
+            "vec": 0.7686,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 268,
+            "vec": 0.7641,
+            "fts": 0.0
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "page": 17,
+            "vec": 0.76,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-18",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 3 of the FATF India evaluation discuss about legal systems and operational issues?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_pages": [
+          90
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 66,
+            "vec": 0.7517,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 113,
+            "vec": 0.7268,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 15,
+            "vec": 0.7228,
+            "fts": 0.0
+          },
+          {
+            "source_id": "rbi_kyc_commercial_banks_2025",
+            "page": 3,
+            "vec": 0.7227,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 83,
+            "vec": 0.7177,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-20",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does the late Technical Compliance Annex of the FATF India evaluation report discuss near page 312 to 330?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_pages": [
+          312,
+          330
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 239,
+            "vec": 0.8079,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 368,
+            "vec": 0.7712,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 294,
+            "vec": 0.7693,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 309,
+            "vec": 0.7588,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 15,
+            "vec": 0.7573,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-22",
+        "kind": "unanswerable",
+        "scope": "us",
+        "query": "What is the warranty period in months for a Honda Civic hybrid battery sold in Japan?",
+        "confidence": "partial",
+        "top_result": "[Professional Money Laundering \u00b7 Professional Money Laundering > 20 \u2502 PROFESSIONAL MONEY LAUNDERING \u00b7 p.22 \u00b7 INTL]"
+      },
+      {
+        "id": "RAG-HO-23",
+        "kind": "unanswerable",
+        "scope": "in",
+        "query": "How do I configure a Kubernetes horizontal pod autoscaler for a Minecraft server?",
+        "confidence": "partial",
+        "top_result": "[Professional Money Laundering \u00b7 Professional Money Laundering > 4 \u2502 PROFESSIONAL MONEY LAUNDERING \u00b7 p.6 \u00b7 INTL]"
+      },
+      {
+        "id": "RAG-HO-24",
+        "kind": "unanswerable",
+        "scope": "us",
+        "query": "Which cricket team won the 2031 World Cup final and by how many wickets?",
+        "confidence": "partial",
+        "top_result": "[Professional Money Laundering \u00b7 Professional Money Laundering > 28 \u2502 PROFESSIONAL MONEY LAUNDERING \u00b7 p.30 \u00b7 INTL]"
+      }
+    ]
+  },
+  "hybrid_rerank": {
+    "mode": "hybrid_rerank",
+    "split": "held_out",
+    "question_count": 24,
+    "answerable_count": 21,
+    "unanswerable_count": 3,
+    "hits_at_5": 21,
+    "recall_at_5": 1.0,
+    "mrr": 0.9444,
+    "page_hits": 16,
+    "page_total": 20,
+    "page_hit_rate": 0.8,
+    "refusals": 0,
+    "refusal_rate": 0.0,
+    "jurisdiction_leaks": 0,
+    "duration_ms": 114406,
+    "per_document": {
+      "fatf_india_evaluation_2024": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "fatf_professional_ml_2018": {
+        "hits": 4,
+        "total": 4,
+        "recall": 1.0
+      },
+      "ffiec_appendix_f_red_flags": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "fincen_2025_cmln_mules": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "fiu_ind_brochure": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "fiu_ind_str_trends": {
+        "hits": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "internal_investigation_procedure": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_rapid_transfers": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "internal_structuring": {
+        "hits": 1,
+        "total": 1,
+        "recall": 1.0
+      },
+      "rbi_kyc_commercial_banks_2025": {
+        "hits": 3,
+        "total": 3,
+        "recall": 1.0
+      }
+    },
+    "per_scope": {
+      "in": {
+        "hits": 10,
+        "total": 10,
+        "recall": 1.0
+      },
+      "us": {
+        "hits": 11,
+        "total": 11,
+        "recall": 1.0
+      }
+    },
+    "failures": [
+      {
+        "id": "RAG-HO-04",
+        "kind": "single",
+        "scope": "us",
+        "query": "What does the FinCEN 2025 CMLN advisory say about drug proceeds and healthcare or human trafficking?",
+        "expected_sources": [
+          "fincen_2025_cmln_mules"
+        ],
+        "expected_pages": [
+          4
+        ],
+        "got": [
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 1,
+            "vec": 0.7279,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 2,
+            "vec": 0.7356,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 1,
+            "vec": 0.7944,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 2,
+            "vec": 0.7744,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fincen_2025_cmln_mules",
+            "page": 11,
+            "vec": 0.7487,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-13",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Table 10 in the FIU-IND STR trend report show about mutual fund STRs?",
+        "expected_sources": [
+          "fiu_ind_str_trends"
+        ],
+        "expected_pages": [
+          18
+        ],
+        "got": [
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 24,
+            "vec": 0.815,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 13,
+            "vec": 0.7858,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 11,
+            "vec": 0.7997,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 28,
+            "vec": 0.7975,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fiu_ind_str_trends",
+            "page": 6,
+            "vec": 0.7896,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-18",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does Chapter 3 of the FATF India evaluation discuss about legal systems and operational issues?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_pages": [
+          90
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 113,
+            "vec": 0.7268,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 83,
+            "vec": 0.7177,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 66,
+            "vec": 0.7517,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 112,
+            "vec": 0.7111,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 45,
+            "vec": 0.7129,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-20",
+        "kind": "single",
+        "scope": "in",
+        "query": "What does the late Technical Compliance Annex of the FATF India evaluation report discuss near page 312 to 330?",
+        "expected_sources": [
+          "fatf_india_evaluation_2024"
+        ],
+        "expected_pages": [
+          312,
+          330
+        ],
+        "got": [
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 239,
+            "vec": 0.8079,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 294,
+            "vec": 0.7693,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 309,
+            "vec": 0.7588,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 281,
+            "vec": 0.7513,
+            "fts": 0.0
+          },
+          {
+            "source_id": "fatf_india_evaluation_2024",
+            "page": 339,
+            "vec": 0.7437,
+            "fts": 0.0
+          }
+        ],
+        "hit_source": true,
+        "hit_page": false
+      },
+      {
+        "id": "RAG-HO-22",
+        "kind": "unanswerable",
+        "scope": "us",
+        "query": "What is the warranty period in months for a Honda Civic hybrid battery sold in Japan?",
+        "confidence": "partial",
+        "top_result": "[Internal Policy: Rapid Transfers \u00b7 Rapid Transfer (Velocity) Policy > VEL-3 Baseline \u00b7 p.1 \u00b7 US-DEMO]"
+      },
+      {
+        "id": "RAG-HO-23",
+        "kind": "unanswerable",
+        "scope": "in",
+        "query": "How do I configure a Kubernetes horizontal pod autoscaler for a Minecraft server?",
+        "confidence": "partial",
+        "top_result": "[India mutual evaluation report \u00b7 India mutual evaluation report > FINAL Comms - MER India 2024.pdf \u00b7 p.4 \u00b7 IN]"
+      },
+      {
+        "id": "RAG-HO-24",
+        "kind": "unanswerable",
+        "scope": "us",
+        "query": "Which cricket team won the 2031 World Cup final and by how many wickets?",
+        "confidence": "partial",
+        "top_result": "[Professional Money Laundering \u00b7 Professional Money Laundering > 4 \u2502 PROFESSIONAL MONEY LAUNDERING \u00b7 p.6 \u00b7 INTL]"
+      }
+    ]
+  }
+}

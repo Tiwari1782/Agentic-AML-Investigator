@@ -278,6 +278,7 @@ export default function Admin() {
           mobileOpen={mobileMenuOpen}
           onCloseMobile={() => setMobileMenuOpen(false)}
           onOpenAi={() => navigate("/admin/ai")}
+          onOpenRag={() => navigate("/admin/rag")}
           badges={{
             fraud: (fraudSummary?.length || 0) + (alerts?.length || 0),
             users: pendingLoans?.length || 0,

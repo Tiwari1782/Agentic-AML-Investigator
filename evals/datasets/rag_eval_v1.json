@@ -1,0 +1,487 @@
+{
+  "version": "rag-eval-v1",
+  "description": "48 RAG evaluation questions grounded in the 13 indexed documents (6 internal US-DEMO + 7 official US/IN/INTL PDFs), split 24 dev / 24 held_out. Includes early/middle/late pages of large PDFs, multi-document queries, and unanswerable queries.",
+  "page_note": "expected_pages are 1-indexed PDF viewer pages (matching policy_chunks.page), NOT printed footer page numbers.",
+  "questions": [
+    {
+      "id": "RAG-DEV-01",
+      "split": "dev",
+      "kind": "single",
+      "scope": "us",
+      "query": "What is the demo threshold for structuring under internal policy?",
+      "expected_sources": ["internal_structuring"],
+      "expected_keywords": ["10,000", "structuring"],
+      "expected_pages": [1]
+    },
+    {
+      "id": "RAG-DEV-02",
+      "split": "dev",
+      "kind": "single",
+      "scope": "us",
+      "query": "What qualifies as a circular transfer laundering ring loop in internal policy?",
+      "expected_sources": ["internal_laundering_rings"],
+      "expected_keywords": ["72 hours", "25%"],
+      "expected_pages": [1]
+    },
+    {
+      "id": "RAG-DEV-03",
+      "split": "dev",
+      "kind": "single",
+      "scope": "us",
+      "query": "What checks should be done for an impossible travel trigger?",
+      "expected_sources": ["internal_impossible_travel"],
+      "expected_keywords": ["timestamps", "locations", "speed"],
+      "expected_pages": [1]
+    },
+    {
+      "id": "RAG-DEV-04",
+      "split": "dev",
+      "kind": "single",
+      "scope": "us",
+      "query": "What are the indicators of a money mule account in internal policy?",
+      "expected_sources": ["internal_mule_accounts"],
+      "expected_keywords": ["unrelated senders", "24 hours"],
+      "expected_pages": [1]
+    },
+    {
+      "id": "RAG-DEV-05",
+      "split": "dev",
+      "kind": "single",
+      "scope": "us",
+      "query": "How do Chinese money laundering networks use students, housewives, or retirees as money mules during onboarding?",
+      "expected_sources": ["fincen_2025_cmln_mules"],
+      "expected_keywords": ["student", "housewife", "retired"],
+      "expected_pages": [6]
+    },
+    {
+      "id": "RAG-DEV-06",
+      "split": "dev",
+      "kind": "single",
+      "scope": "us",
+      "query": "What BSA Suspicious Activity Reporting reminder does the 2025 FinCEN CMLN advisory give U.S. financial institutions?",
+      "expected_sources": ["fincen_2025_cmln_mules"],
+      "expected_keywords": ["suspicious activity", "BSA"],
+      "expected_pages": [11]
+    },
+    {
+      "id": "RAG-DEV-07",
+      "split": "dev",
+      "kind": "single",
+      "scope": "us",
+      "query": "What does FinCEN mention about FBAR, CMIR, and Registration of Money Services Businesses?",
+      "expected_sources": ["fincen_2025_cmln_mules"],
+      "expected_keywords": ["FBAR", "CMIR"],
+      "expected_pages": [13]
+    },
+    {
+      "id": "RAG-DEV-08",
+      "split": "dev",
+      "kind": "single",
+      "scope": "us",
+      "query": "How do beneficial owners use nominee incorporation services and shell companies in FFIEC Appendix F?",
+      "expected_sources": ["ffiec_appendix_f_red_flags"],
+      "expected_keywords": ["nominee", "shell companies"],
+      "expected_pages": [2]
+    },
+    {
+      "id": "RAG-DEV-09",
+      "split": "dev",
+      "kind": "single",
+      "scope": "us",
+      "query": "What red flag in FFIEC Appendix F involves large volumes of small denomination U.S. bank notes sent from foreign nonbank financial institutions?",
+      "expected_sources": ["ffiec_appendix_f_red_flags"],
+      "expected_keywords": ["small denomination", "bank notes"],
+      "expected_pages": [5]
+    },
+    {
+      "id": "RAG-DEV-10",
+      "split": "dev",
+      "kind": "single",
+      "scope": "us",
+      "query": "What section of FFIEC Appendix F covers potentially suspicious activity that may indicate terrorist financing?",
+      "expected_sources": ["ffiec_appendix_f_red_flags"],
+      "expected_keywords": ["terrorist financing"],
+      "expected_pages": [9]
+    },
+    {
+      "id": "RAG-DEV-11",
+      "split": "dev",
+      "kind": "single",
+      "scope": "us",
+      "query": "How do professional money launderers use money mules as the initial layering stage?",
+      "expected_sources": ["fatf_professional_ml_2018"],
+      "expected_keywords": ["mules", "layering"],
+      "expected_pages": [25, 26]
+    },
+    {
+      "id": "RAG-DEV-12",
+      "split": "dev",
+      "kind": "single",
+      "scope": "us",
+      "query": "How do professional money laundering networks use account settlement mechanisms between multiple organized crime groups?",
+      "expected_sources": ["fatf_professional_ml_2018"],
+      "expected_keywords": ["settlement", "OCGs"],
+      "expected_pages": [35]
+    },
+    {
+      "id": "RAG-DEV-13",
+      "split": "dev",
+      "kind": "single",
+      "scope": "in",
+      "query": "What is Financial Intelligence Unit-India (FIU-IND) responsible for under its brochure?",
+      "expected_sources": ["fiu_ind_brochure"],
+      "expected_keywords": ["receiving", "processing", "analysing"],
+      "expected_pages": [1]
+    },
+    {
+      "id": "RAG-DEV-14",
+      "split": "dev",
+      "kind": "single",
+      "scope": "in",
+      "query": "What emerging trends in STRs are reported in Chapter 8 of the FIU-IND STR trend analysis report?",
+      "expected_sources": ["fiu_ind_str_trends"],
+      "expected_keywords": ["emerging trends"],
+      "expected_pages": [25]
+    },
+    {
+      "id": "RAG-DEV-15",
+      "split": "dev",
+      "kind": "single",
+      "scope": "in",
+      "query": "How does the FIU-IND STR trend report describe reporting institution type distribution under PMLA?",
+      "expected_sources": ["fiu_ind_str_trends"],
+      "expected_keywords": ["reporting institution", "PMLA"],
+      "expected_pages": [10]
+    },
+    {
+      "id": "RAG-DEV-16",
+      "split": "dev",
+      "kind": "single",
+      "scope": "in",
+      "query": "How does the RBI KYC Directions define Debit Hold and FATCA?",
+      "expected_sources": ["rbi_kyc_commercial_banks_2025"],
+      "expected_keywords": ["debit hold", "FATCA"],
+      "expected_pages": [12]
+    },
+    {
+      "id": "RAG-DEV-17",
+      "split": "dev",
+      "kind": "single",
+      "scope": "in",
+      "query": "What does RBI KYC Directions require when a bank provides an acknowledgment for periodic updation of KYC?",
+      "expected_sources": ["rbi_kyc_commercial_banks_2025"],
+      "expected_keywords": ["acknowledgment", "periodic updation"],
+      "expected_pages": [45]
+    },
+    {
+      "id": "RAG-DEV-18",
+      "split": "dev",
+      "kind": "single",
+      "scope": "in",
+      "query": "How should the ROC inform the UAPA Nodal Officer in the Ministry of Corporate Affairs under RBI KYC Directions?",
+      "expected_sources": ["rbi_kyc_commercial_banks_2025"],
+      "expected_keywords": ["UAPA", "Nodal Officer"],
+      "expected_pages": [85, 87]
+    },
+    {
+      "id": "RAG-DEV-19",
+      "split": "dev",
+      "kind": "single",
+      "scope": "in",
+      "query": "What does Chapter 1 of the FATF India mutual evaluation report say about ML/TF risks and context?",
+      "expected_sources": ["fatf_india_evaluation_2024"],
+      "expected_keywords": ["ML/TF", "risk"],
+      "expected_pages": [20, 36]
+    },
+    {
+      "id": "RAG-DEV-20",
+      "split": "dev",
+      "kind": "single",
+      "scope": "in",
+      "query": "What does Chapter 6 on Supervision in the FATF India evaluation say about understanding ML/TF risks?",
+      "expected_sources": ["fatf_india_evaluation_2024"],
+      "expected_keywords": ["supervision", "ML/TF"],
+      "expected_pages": [180, 184]
+    },
+    {
+      "id": "RAG-DEV-21",
+      "split": "dev",
+      "kind": "multi",
+      "scope": "us",
+      "query": "What red flags identify money mule accounts and pass-through laundering in both internal policy and external advisories?",
+      "expected_sources": ["internal_mule_accounts", "fincen_2025_cmln_mules", "fatf_professional_ml_2018"],
+      "expected_keywords": ["mule"],
+      "expected_pages": []
+    },
+    {
+      "id": "RAG-DEV-22",
+      "split": "dev",
+      "kind": "unanswerable",
+      "scope": "us",
+      "query": "What is the official filing fee in euros for submitting an airline baggage claim in France?",
+      "expected_sources": [],
+      "expected_keywords": [],
+      "expected_pages": []
+    },
+    {
+      "id": "RAG-DEV-23",
+      "split": "dev",
+      "kind": "unanswerable",
+      "scope": "in",
+      "query": "What is the exact recipe and cooking temperature for baking sourdough bread in Mumbai?",
+      "expected_sources": [],
+      "expected_keywords": [],
+      "expected_pages": []
+    },
+    {
+      "id": "RAG-DEV-24",
+      "split": "dev",
+      "kind": "unanswerable",
+      "scope": "us",
+      "query": "What was the winning lottery jackpot number in Texas on February 14 2029?",
+      "expected_sources": [],
+      "expected_keywords": [],
+      "expected_pages": []
+    },
+    {
+      "id": "RAG-HO-01",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "us",
+      "query": "What indicators show rapid transfer velocity anomalies compared with an account's past?",
+      "expected_sources": ["internal_rapid_transfers"],
+      "expected_keywords": ["burst", "normal daily"],
+      "expected_pages": [1]
+    },
+    {
+      "id": "RAG-HO-02",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "us",
+      "query": "How does internal investigation procedure treat two measures of the same fact?",
+      "expected_sources": ["internal_investigation_procedure"],
+      "expected_keywords": ["one signal", "independent"],
+      "expected_pages": [1]
+    },
+    {
+      "id": "RAG-HO-03",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "us",
+      "query": "What structuring indicators involve transfers between $8,000 and $9,999?",
+      "expected_sources": ["internal_structuring"],
+      "expected_keywords": ["8,000", "9,999"],
+      "expected_pages": [1]
+    },
+    {
+      "id": "RAG-HO-04",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "us",
+      "query": "What does the FinCEN 2025 CMLN advisory say about drug proceeds and healthcare or human trafficking?",
+      "expected_sources": ["fincen_2025_cmln_mules"],
+      "expected_keywords": ["human trafficking", "healthcare"],
+      "expected_pages": [4]
+    },
+    {
+      "id": "RAG-HO-05",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "us",
+      "query": "What AML/CFT program and correspondent account due diligence reminder appears near the end of the 2025 FinCEN CMLN advisory?",
+      "expected_sources": ["fincen_2025_cmln_mules"],
+      "expected_keywords": ["correspondent", "due diligence"],
+      "expected_pages": [14]
+    },
+    {
+      "id": "RAG-HO-06",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "us",
+      "query": "What does FFIEC Appendix F list about payments with no apparent links to legitimate contracts, goods, or services?",
+      "expected_sources": ["ffiec_appendix_f_red_flags"],
+      "expected_keywords": ["legitimate contracts", "goods"],
+      "expected_pages": [3]
+    },
+    {
+      "id": "RAG-HO-07",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "us",
+      "query": "What FFIEC red flag describes an unusually large number and variety of beneficiaries receiving funds transfers from one company?",
+      "expected_sources": ["ffiec_appendix_f_red_flags"],
+      "expected_keywords": ["beneficiaries", "one company"],
+      "expected_pages": [7]
+    },
+    {
+      "id": "RAG-HO-08",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "us",
+      "query": "What roles and functions are necessary to the operation of professional money launderers?",
+      "expected_sources": ["fatf_professional_ml_2018"],
+      "expected_keywords": ["roles", "functions"],
+      "expected_pages": [18]
+    },
+    {
+      "id": "RAG-HO-09",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "us",
+      "query": "How do professional money launderers use shell companies to facilitate complex ML schemes?",
+      "expected_sources": ["fatf_professional_ml_2018"],
+      "expected_keywords": ["shell companies"],
+      "expected_pages": [45]
+    },
+    {
+      "id": "RAG-HO-10",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "us",
+      "query": "What case study in Box 4 of FATF Professional Money Laundering describes recruiting a person as a money mule?",
+      "expected_sources": ["fatf_professional_ml_2018"],
+      "expected_keywords": ["Box 4", "mule"],
+      "expected_pages": [25]
+    },
+    {
+      "id": "RAG-HO-11",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "in",
+      "query": "How does the FIU-IND brochure define Money Laundering in its FAQs?",
+      "expected_sources": ["fiu_ind_brochure"],
+      "expected_keywords": ["disguising", "financial assets"],
+      "expected_pages": [2]
+    },
+    {
+      "id": "RAG-HO-12",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "in",
+      "query": "Who must every reporting entity appoint and communicate to FIU-IND?",
+      "expected_sources": ["fiu_ind_brochure"],
+      "expected_keywords": ["Principal Officer", "Designated Director"],
+      "expected_pages": [1]
+    },
+    {
+      "id": "RAG-HO-13",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "in",
+      "query": "What does Table 10 in the FIU-IND STR trend report show about mutual fund STRs?",
+      "expected_sources": ["fiu_ind_str_trends"],
+      "expected_keywords": ["mutual fund", "Table 10"],
+      "expected_pages": [18]
+    },
+    {
+      "id": "RAG-HO-14",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "in",
+      "query": "By what percentage did STRs from mutual funds increase in the FIU-IND trend report?",
+      "expected_sources": ["fiu_ind_str_trends"],
+      "expected_keywords": ["45%", "mutual funds"],
+      "expected_pages": [28]
+    },
+    {
+      "id": "RAG-HO-15",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "in",
+      "query": "What customer due diligence and record-keeping requirement appears in RBI KYC Directions referencing the PML Act?",
+      "expected_sources": ["rbi_kyc_commercial_banks_2025"],
+      "expected_keywords": ["customer due diligence", "PML Act"],
+      "expected_pages": [25]
+    },
+    {
+      "id": "RAG-HO-16",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "in",
+      "query": "What options does a bank have for continuing or lifting a debit hold and reporting to the Jurisdictional Police Authority?",
+      "expected_sources": ["rbi_kyc_commercial_banks_2025"],
+      "expected_keywords": ["debit hold", "Police"],
+      "expected_pages": [65]
+    },
+    {
+      "id": "RAG-HO-17",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "in",
+      "query": "What does Simplified KYC require for Senior Management list and proof of identity in the RBI Directions table?",
+      "expected_sources": ["rbi_kyc_commercial_banks_2025"],
+      "expected_keywords": ["Senior", "Simplified KYC"],
+      "expected_pages": [51]
+    },
+    {
+      "id": "RAG-HO-18",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "in",
+      "query": "What does Chapter 3 of the FATF India evaluation discuss about legal systems and operational issues?",
+      "expected_sources": ["fatf_india_evaluation_2024"],
+      "expected_keywords": ["legal systems", "operational"],
+      "expected_pages": [90]
+    },
+    {
+      "id": "RAG-HO-19",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "in",
+      "query": "What does Section 10 of the PML appear in within the Technical Compliance Annex of the FATF India evaluation?",
+      "expected_sources": ["fatf_india_evaluation_2024"],
+      "expected_keywords": ["technical compliance", "Section 10"],
+      "expected_pages": [250]
+    },
+    {
+      "id": "RAG-HO-20",
+      "split": "held_out",
+      "kind": "single",
+      "scope": "in",
+      "query": "What does the late Technical Compliance Annex of the FATF India evaluation report discuss near page 312 to 330?",
+      "expected_sources": ["fatf_india_evaluation_2024"],
+      "expected_keywords": ["technical compliance"],
+      "expected_pages": [312, 330]
+    },
+    {
+      "id": "RAG-HO-21",
+      "split": "held_out",
+      "kind": "multi",
+      "scope": "us",
+      "query": "Compare how shell companies are flagged in both FFIEC Appendix F and FATF Professional Money Laundering.",
+      "expected_sources": ["ffiec_appendix_f_red_flags", "fatf_professional_ml_2018"],
+      "expected_keywords": ["shell"],
+      "expected_pages": []
+    },
+    {
+      "id": "RAG-HO-22",
+      "split": "held_out",
+      "kind": "unanswerable",
+      "scope": "us",
+      "query": "What is the warranty period in months for a Honda Civic hybrid battery sold in Japan?",
+      "expected_sources": [],
+      "expected_keywords": [],
+      "expected_pages": []
+    },
+    {
+      "id": "RAG-HO-23",
+      "split": "held_out",
+      "kind": "unanswerable",
+      "scope": "in",
+      "query": "How do I configure a Kubernetes horizontal pod autoscaler for a Minecraft server?",
+      "expected_sources": [],
+      "expected_keywords": [],
+      "expected_pages": []
+    },
+    {
+      "id": "RAG-HO-24",
+      "split": "held_out",
+      "kind": "unanswerable",
+      "scope": "us",
+      "query": "Which cricket team won the 2031 World Cup final and by how many wickets?",
+      "expected_sources": [],
+      "expected_keywords": [],
+      "expected_pages": []
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Cpu,
@@ -26,6 +27,7 @@ export default function AdminSidebar({
   mobileOpen,
   onCloseMobile,
   onOpenAi,
+  onOpenRag,
   badges = {},
 }) {
   const renderNav = (isMobile = false) => (
@@ -127,6 +129,23 @@ export default function AdminSidebar({
                 </span>
               )}
             </>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={onOpenRag}
+          title={collapsed && !isMobile ? "Policy Library (RAG)" : undefined}
+          className="w-full px-3 py-2.5 rounded-xl border flex items-center gap-3 text-left text-xs font-bold transition-all hover:border-emerald-600/60 active:scale-[0.98]"
+          style={{
+            background: "var(--bg-base)",
+            borderColor: "var(--border-default)",
+            color: "var(--text-primary)",
+          }}
+        >
+          <BookOpen size={16} className="shrink-0" style={{ color: "var(--brand-primary)" }} />
+          {(!collapsed || isMobile) && (
+            <span className="flex-1 truncate">Policy Library</span>
           )}
         </button>
       </nav>

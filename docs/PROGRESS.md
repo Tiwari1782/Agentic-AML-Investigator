@@ -153,7 +153,16 @@ Updated after every phase.
   - Verified live sample US and India searches with zero cross-jurisdiction leakage (`reranked=True`, `2.3–2.9s` after warmup).
   - Added `docs/INTERVIEW_GUIDE.md` grounded strictly in real code, DB table sizes, and eval scores.
   - Verified: `pytest tests/test_phase5_part2_rag.py tests/test_phase5_rag_schema.py tests/test_phase4_mcp_and_agent.py tests/test_eval_metrics_and_suite.py -q` **`28 passed in 33.51s` (0 failed, 0 skipped)**.
-  - Note: Phase 5 Parts 3–5 (citations + SQL number checks in agent, 40+ question RAG eval, `/admin/rag` UI) are not started yet.
+- **Phase 5 Part 3, 48-Question RAG Eval, Retrieval Fixes & Policy File Storage (branch `phase-5/rag-guardrails`, local only):**
+  - Full pytest suite: `66 passed, 1 failed` (`test_step2_4_live.py` failed only because older seeded scheduled transfers became due on `2026-12-27`); scoped assertion to the test account and re-verified **`1 passed in 136.35s`** (**67/67 green**).
+  - Created `evals/datasets/rag_eval_v1.json` (48 questions: 24 `dev` / 24 `held_out`, covering all 13 docs, early/middle/late pages of large PDFs, multi-doc, and unanswerable queries; 1-indexed PDF viewer pages).
+  - Baseline vs dev-tuned retrieval (`dev` only used for tuning; `0` jurisdiction leaks everywhere):
+    - `dev` (`24 Qs`): `refusal_rate` jumped **`0/3 → 3/3` (100%)** across all 3 modes; `vector` MRR `0.9167 → 0.9206`; `hybrid_rerank` MRR stayed `0.9762` (`page_hit` `19/20 → 18/20`).
+    - Unseen `held_out` (`24 Qs`): `refusal_rate` jumped **`0/3 → 3/3` (100%)** across all 3 modes; `vector` MRR `0.9381 → 0.9444`; `hybrid` `page_hit` `15/20 → 16/20`; `hybrid_rerank` `page_hit` **`16/20 → 17/20`** (`86s` vs `114s`).
+  - Added `rag_guardrails.py` (prompt-injection guard, untrusted chunk wrapper, citation validator blocking fake/cross-jurisdiction citations, SQL number checker) and wired `search_policies` + live `guardrails` stage into `investigator_agent.py` (`p5-rag-v1`). Verified `test_phase5_part3_guardrails.py` + `test_phase5_part2_rag.py` **`14 passed in 9.35s`**.
+  - Added migration `0005_policy_file_storage` (`upgrade → downgrade → upgrade` on `TEST_DATABASE_URL`, applied to `DATABASE_URL`) and stored all **13 original policy files (`11,427,822` raw bytes)**: DB size went from `policy_documents = 64 kB` (`full_db = 27 MB`) to **`11 MB` (`full_db = 38 MB`)**.
+  - Added admin-only `/api/admin/rag/*` API (`list`, `upload` with 10 MB limit + SHA-256 dup block + `approved=false`, `approve`, `delete`, `file` serving with `X-Frame-Options: SAMEORIGIN`, `search`). Verified `test_phase5_rag_api.py` **`1 passed in 73.86s`** (all 12 checks).
+  - Note: `/admin/rag` UI and full `held_out_frozen` 45-case agent batch run (Parts 4–5) are not built/completed yet.
   - **Evals Scorecard Polish (committed separately):**
     - Added `exact_match_count`, `partial_match_count` (`MEDIUM` for expected `HIGH`), `exact_match_rate`, `fraud_total`, `normal_total` to `eval_metrics.py`.
     - Replaced duplicate gauges in `EvalsView.jsx` with a single plain-English top scorecard, `"Small development set, not proof of real accuracy"` warning, 4 KPIs (`Fraud caught`, `False alarms`, `Exact match`, `Average time`), clickable 4-tier case strip, `What changed`, `Needs attention`, collapsible `More metrics`, `"Run eval"` button, and measured-only bar chart in `EvalTrendChart.jsx`.
