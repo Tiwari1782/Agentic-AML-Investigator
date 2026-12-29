@@ -2,7 +2,7 @@
 
 ## Scope
 - Work only inside `DBMS - Fortress Ledger`. Never read or modify other projects.
-- Current codebase: React 19 + Vite 8 (`client/`), Node.js + Express + Socket.IO (`server/`), MySQL 8 (`server/schema.sql`).
+- Current codebase: React 19 + Vite 8 (`client/`), FastAPI (`backend/`), Neon PostgreSQL with `pgvector`. (Legacy Node.js/MySQL `server/` archived at git tag `node-mysql-version`.)
 - Target platform: **LedgerSentinel** — FastAPI + PostgreSQL (`pgvector`) multi-agent fraud and AML investigator.
 
 ## Safety Rules (Non-Negotiable)
@@ -24,4 +24,4 @@
 - Re-verify library versions in official docs before installing and pin exact versions.
 - Keep LLM and embedding model names in configuration, never hardcoded.
 - Update `docs/PROGRESS.md` after every phase.
-- Skip splitting `server/` files that FastAPI will replace; keep new Python files small (ideally under 300 lines).
+- Keep new Python and React files small and focused (ideally under 300 lines).

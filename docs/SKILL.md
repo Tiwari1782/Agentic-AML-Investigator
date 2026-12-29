@@ -41,11 +41,8 @@ cd backend
 # Stubbed AI eval runner (CI-safe)
 .\.venv\Scripts\python.exe -m scripts.run_evals --stub --version v0-stub --limit 15
 
-# Legacy Phase 1 security unit tests (mocked DB)
-node server/tests/phase1_security.test.js
-
 # Frontend production build
 npm --prefix client run build
 ```
 
-> Legacy `server/` (Express + Socket.IO + MySQL) is kept temporarily in the repo, but local MySQL is no longer required for tests.
+> Legacy `server/` (Express + Socket.IO + MySQL) has been removed; it is preserved at local git tag `node-mysql-version`.
