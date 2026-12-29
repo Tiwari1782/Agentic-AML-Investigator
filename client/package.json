@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/geist-mono": "6.0.1",
+    "@fontsource/geist-sans": "6.0.0",
     "axios": "^1.13.6",
     "date-fns": "^4.1.0",
     "framer-motion": "^12.38.0",
