@@ -232,6 +232,7 @@ async def run_real_agent_evals(
     dataset_path: Path | None = None,
     batch_size: int = 0,
     resume_path: Path | None = None,
+    use_rag: bool = True,
 ) -> dict[str, Any]:
     """Run real Phase 4 investigator agent on fraud + normal accounts (never exposes labels).
 
@@ -367,6 +368,7 @@ async def run_real_agent_evals(
                         account_id_str=str(acc.id),
                         requested_by="eval-runner",
                         caller_role="ADMIN",
+                        use_rag=use_rag,
                     )
                     dur = int((time.perf_counter() - t0) * 1000)
                     total_latency += dur

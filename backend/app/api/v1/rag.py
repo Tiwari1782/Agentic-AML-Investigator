@@ -15,7 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.core.security import require_admin
 from app.models.core import User
-from app.models.rag import PolicyDocument
+from app.models.rag import PolicyDocument, RagEvalResult, RagEvalRun
 from app.services.rag_guardrails import validate_rag_query
 from app.services.rag_indexer import index_one_document
 from app.services.rag_search import search_policies_by_scope
@@ -265,7 +265,7 @@ async def delete_policy_document(
 @router.post("/search")
 async def admin_rag_search(
     body: RagSearchRequest,
-    _admin: User = Depends(require_admin),
+    _admin: dict[str, Any] = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     check = validate_rag_query(body.query)
@@ -278,3 +278,108 @@ async def admin_rag_search(
         mode=body.mode,
         top_k=body.top_k,
     )
+
+
+@router.get("/evals")
+async def get_rag_evals(
+    run_id: str | None = None,
+    _admin: dict[str, Any] = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Return real stored RAG evaluation runs, per-scope/per-doc stats, and failures from PostgreSQL."""
+    runs = (
+        await db.execute(select(RagEvalRun).order_by(RagEvalRun.created_at.desc()).limit(25))
+    ).scalars().all()
+    if not runs:
+        return {"runs": [], "selected_run": None, "results": [], "per_scope": [], "failed_questions": []}
+
+    target = runs[0]
+    if run_id:
+        try:
+            uid = uuid.UUID(run_id)
+            matched = next((r for r in runs if r.id == uid), None)
+            if matched is not None:
+                target = matched
+        except ValueError:
+            pass
+
+    rows = (
+        await db.execute(
+            select(RagEvalResult)
+            .where(RagEvalResult.eval_run_id == target.id)
+            .order_by(RagEvalResult.question_id.asc())
+        )
+    ).scalars().all()
+
+    by_scope: dict[str, dict[str, int]] = {}
+    failed: list[dict[str, Any]] = []
+    answerable_hits = 0
+    answerable_total = 0
+    unanswerable_ok = 0
+    unanswerable_total = 0
+
+    for row in rows:
+        if row.answerable:
+            answerable_total += 1
+            if row.hit_at_5:
+                answerable_hits += 1
+            sc = by_scope.setdefault(row.jurisdiction, {"hits": 0, "total": 0})
+            sc["total"] += 1
+            if row.hit_at_5:
+                sc["hits"] += 1
+            if not row.hit_at_5 or row.citation_ok is False:
+                failed.append(
+                    {
+                        "question_id": row.question_id,
+                        "jurisdiction": row.jurisdiction,
+                        "answerable": True,
+                        "hit_section": bool(row.hit_at_5),
+                        "page_ok": row.citation_ok,
+                        "retrieved": (row.retrieved_json or [])[:3],
+                    }
+                )
+        else:
+            unanswerable_total += 1
+            if row.refused_correctly:
+                unanswerable_ok += 1
+            else:
+                failed.append(
+                    {
+                        "question_id": row.question_id,
+                        "jurisdiction": row.jurisdiction,
+                        "answerable": False,
+                        "hit_section": False,
+                        "page_ok": False,
+                        "retrieved": (row.retrieved_json or [])[:3],
+                    }
+                )
+
+    def _fmt_run(r: RagEvalRun) -> dict[str, Any]:
+        return {
+            "id": str(r.id),
+            "version": r.version,
+            "mode": r.mode,
+            "embedding_model": r.embedding_model,
+            "reranker_model": r.reranker_model,
+            "question_count": r.question_count,
+            "recall_at_5": float(r.recall_at_5) if r.recall_at_5 is not None else None,
+            "mrr": float(r.mrr) if r.mrr is not None else None,
+            "citation_accuracy": float(r.citation_accuracy) if r.citation_accuracy is not None else None,
+            "refusal_rate": float(r.refusal_rate) if r.refusal_rate is not None else None,
+            "avg_latency_ms": r.avg_latency_ms,
+            "created_at": r.created_at.isoformat() if r.created_at else None,
+        }
+
+    return {
+        "runs": [_fmt_run(r) for r in runs],
+        "selected_run": _fmt_run(target),
+        "answerable_hits": answerable_hits,
+        "answerable_total": answerable_total,
+        "unanswerable_ok": unanswerable_ok,
+        "unanswerable_total": unanswerable_total,
+        "per_scope": [
+            {"scope": k, "hits": v["hits"], "total": v["total"], "recall": round(v["hits"] / v["total"], 4)}
+            for k, v in sorted(by_scope.items())
+        ],
+        "failed_questions": failed,
+    }

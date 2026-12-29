@@ -19,18 +19,19 @@ from app.core.database import build_async_engine
 from app.services.rag_eval_runner import run_rag_eval
 
 
-async def _run(split: str, modes: list[str], save_path: Path | None) -> None:
+async def _run(split: str, modes: list[str], save_path: Path | None, persist: bool, version: str) -> None:
     eng = build_async_engine(get_settings().database_url)
     sm = async_sessionmaker(bind=eng, class_=AsyncSession, expire_on_commit=False)
     results = {}
     try:
         async with sm() as db:
             for mode in modes:
-                res = await run_rag_eval(db, mode=mode, split=split)
+                res = await run_rag_eval(db, mode=mode, split=split, persist=persist, version=version)
                 results[mode] = res
                 print(
-                    f"[{split} | {mode:<13}] recall@5={res['recall_at_5']:.4f} ({res['hits_at_5']}/{res['answerable_count']}) "
-                    f"MRR={res['mrr']:.4f} page_hit={res['page_hit_rate']:.4f} ({res['page_hits']}/{res['page_total']}) "
+                    f"[{split} | {mode:<13}] sec_recall@5={res['recall_at_5']:.4f} ({res['hits_at_5']}/{res['answerable_count']}) "
+                    f"doc_recall@5={res['doc_recall_at_5']:.4f} MRR={res['mrr']:.4f} "
+                    f"page_hit={res['page_hit_rate']:.4f} ({res['page_hits']}/{res['page_total']}) "
                     f"refusal={res['refusal_rate']:.4f} ({res['refusals']}/{res['unanswerable_count']}) "
                     f"leaks={res['jurisdiction_leaks']} ({res['duration_ms']}ms)"
                 )
@@ -48,9 +49,11 @@ def main() -> None:
     ap.add_argument("--split", choices=["dev", "held_out", "all"], default="dev")
     ap.add_argument("--modes", default="vector,hybrid,hybrid_rerank")
     ap.add_argument("--save", default=None)
+    ap.add_argument("--persist", action="store_true", help="Save eval runs & results into PostgreSQL.")
+    ap.add_argument("--version", default="rag-v2")
     args = ap.parse_args()
     modes = [m.strip() for m in args.modes.split(",") if m.strip()]
-    asyncio.run(_run(args.split, modes, Path(args.save) if args.save else None))
+    asyncio.run(_run(args.split, modes, Path(args.save) if args.save else None, args.persist, args.version))
 
 
 if __name__ == "__main__":

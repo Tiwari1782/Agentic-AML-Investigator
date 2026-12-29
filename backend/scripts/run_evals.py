@@ -54,6 +54,7 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=0, help="Max cases to run in this batch (0 = all).")
     parser.add_argument("--resume", default=None, help="Path to checkpoint JSON for resuming interrupted runs.")
     parser.add_argument("--list-only", action="store_true", help="Print case list without running the agent.")
+    parser.add_argument("--no-rag", action="store_true", help="Disable search_policies tool for before-RAG A/B eval.")
     parser.add_argument(
         "--split",
         choices=["dev", "held_out", "held_out_v2", "held_out_frozen", "all"],
@@ -97,6 +98,7 @@ def main() -> None:
                 dataset_path=ds_path,
                 batch_size=args.batch_size,
                 resume_path=Path(args.resume) if args.resume else None,
+                use_rag=not args.no_rag,
             )
         )
 

@@ -1,0 +1,66 @@
+{
+  "version": "p5-ab-no-rag",
+  "split": "held_out_frozen",
+  "results": [
+    {
+      "case_id": "FRAUD-TRAVEL-02",
+      "typology": "IMPOSSIBLE_TRAVEL",
+      "expected_risk": "HIGH",
+      "actual_risk": "MEDIUM",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 83682,
+      "reason": "tools=get_account_summary,mcp_ledger.get_recent_transactions,check_laundering_loops | Account FL******0047 exhibits a spatial log hit (spatial_log_hits: 1) indicating potential impossible travel, but shows zero laundering loops and no near-10k structuring. Because spatial log hits require careful review under the risk rubric when unaccompanied by other severe red flags, a medium risk level is warranted."
+    },
+    {
+      "case_id": "FRAUD-TRAVEL-04",
+      "typology": "IMPOSSIBLE_TRAVEL",
+      "expected_risk": "HIGH",
+      "actual_risk": "MEDIUM",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 64349,
+      "reason": "tools=get_account_summary,get_recent_transactions,check_laundering_loops | Target account FL******0049 exhibits 1 spatial log hit and 5 open chains, but lacks laundering loops or fraud summary hits. As it features a single isolated spatial anomaly with no other corroborating red flags, it falls under medium risk."
+    },
+    {
+      "case_id": "FRAUD-TRAVEL-06",
+      "typology": "IMPOSSIBLE_TRAVEL",
+      "expected_risk": "HIGH",
+      "actual_risk": "MEDIUM",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 60530,
+      "reason": "tools=get_account_summary,get_recent_transactions,mcp_ledger.check_laundering_loops | Account FL******0051 shows an active balance of $207,907.43 with 15 transactions and a spatial log hit (spatial_log_hits = 1), but zero fraud summary hits and no suspicious laundering loops found. Under the risk rubric, an isolated spatial log hit with no other corroborating red flags warrants a medium risk level."
+    },
+    {
+      "case_id": "FRAUD-TRAVEL-08",
+      "typology": "IMPOSSIBLE_TRAVEL",
+      "expected_risk": "HIGH",
+      "actual_risk": "MEDIUM",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 51344,
+      "reason": "tools=get_account_summary,mcp_ledger.get_recent_transactions,check_laundering_loops | Account FL******0053 exhibits a single spatial log hit along with 6 open chains, but has no laundering loops or fraud summary hits. As it features only an isolated indicator with no corroborating severe red flags, it is rated MEDIUM."
+    },
+    {
+      "case_id": "FRAUD-TRAVEL-10",
+      "typology": "IMPOSSIBLE_TRAVEL",
+      "expected_risk": "HIGH",
+      "actual_risk": "MEDIUM",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 47222,
+      "reason": "tools=get_account_summary,get_recent_transactions,check_laundering_loops | Account FL******0055 exhibits 1 spatial log hit alongside 10 open transfer chains, but shows zero laundering loops and no fraud summary hits. In accordance with the risk rubric, a single isolated indicator warrants a medium risk classification."
+    },
+    {
+      "case_id": "FRAUD-TRAVEL-12",
+      "typology": "IMPOSSIBLE_TRAVEL",
+      "expected_risk": "HIGH",
+      "actual_risk": "MEDIUM",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 51136,
+      "reason": "tools=get_account_summary,get_recent_transactions,check_laundering_loops | Account FL******0057 has a balance of $170,373.72 with 1 spatial log hit, but no fraud summary hits and zero suspicious laundering loops found. Since spatial_log_hits > 0 with no other corroborating red flags, it meets the criteria for a medium risk rating."
+    }
+  ]
+}

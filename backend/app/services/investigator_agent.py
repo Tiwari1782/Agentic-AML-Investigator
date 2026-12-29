@@ -116,6 +116,7 @@ async def run_real_investigation(
     account_id_str: str | None,
     requested_by: str,
     caller_role: str = "ADMIN",
+    use_rag: bool = True,
 ) -> dict[str, Any]:
     """Execute one LLM-directed MCP-protocol investigation and audit every step first."""
     settings = get_settings()
@@ -225,6 +226,8 @@ async def run_real_investigation(
     # Discover all MCP tools at runtime over protocol.
     t0 = time.perf_counter()
     discovered = await discover_all_tools()
+    if not use_rag:
+        discovered = [t for t in discovered if t.get("name") != "search_policies"]
     tool_names = [t["name"] for t in discovered]
     await emit_and_persist(
         node="orchestrator",
